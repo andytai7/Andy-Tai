@@ -1,10 +1,10 @@
 ---
 layout: page
 permalink: /repositories/
-title: repositories
+title: Repositories
 description: GitHub profile and selected open-source repositories, including the GGenemy R package, overdose risk prediction models, and federated learning demos.
 nav: true
-nav_order: 6
+nav_order: 7
 ---
 
 {% if site.data.repositories.github_users %}

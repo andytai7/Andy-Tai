@@ -1,6 +1,6 @@
 ---
 layout: course
-title: "DSCI 521: Data Science, Tooling"
+title: "DSCI 521: Computing Platforms for Data Science"
 description: Computing platforms and workflows for data science, shells, version control, reproducible environments, and collaborative development.
 instructor: Andy Tai
 year: 2024-2026

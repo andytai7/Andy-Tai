@@ -5,10 +5,8 @@
     "image": "",
     "email": "man.tai@uk-essen.de",
     "url": "https://andytai7.github.io/Andy-Tai",
-    "summary": "My research develops federated and privacy-preserving machine learning for trustworthy AI in medicine: methods that let clinical models learn from distributed hospital data without centralizing patient records, with explicit accounting of communication cost, privacy, and reliability. It builds on a PhD in neuroscience in which I applied machine learning to addiction psychiatry, including overdose risk prediction and clinical decision support.",
+    "summary": "My research develops federated and privacy-preserving machine learning for trustworthy AI in medicine: methods that let clinical models learn from distributed hospital and primary-care data without centralizing patient records, with explicit accounting of privacy, calibration, and reliability. It builds on a PhD in neuroscience in which I applied machine learning to addiction psychiatry, including overdose risk prediction and clinical decision support.",
     "location": {
-      "address": "",
-      "postalCode": "",
       "city": "Köln",
       "countryCode": "DE",
       "region": "North Rhine-Westphalia"
@@ -43,12 +41,13 @@
       "location": "Essen, Germany",
       "startDate": "2026-07-01",
       "endDate": "",
-      "summary": "Jointly supervised by Prof. Jens Kleesiek (IKIM) and Prof. Michael Kamp (Kamp Lab, Lamarr Institute, TU Dortmund). Federated learning for medical data in the FLIP-IT project (NEXT.IN.NRW-funded), with Dr. Moon Kim.",
+      "summary": "Jointly supervised by Prof. Jens Kleesiek (IKIM) and Prof. Michael Kamp (Kamp Lab, Lamarr Institute / TU Dortmund University). I work on federated learning for medical data, LLM agents, and clinical data tools.",
       "highlights": [
-        "FLIP-IT: federated chronic kidney disease risk prediction (P(CKD stage >= 3)) across general practice clinics using the Flower framework",
-        "Privacy design: patient-level DP-SGD with SecAgg+ secure aggregation, FedAvg, an RDP privacy accountant with one global (ε, δ) target and per-practice noise calibration, per-round monitoring of global and worst-practice AUROC and sensitivity",
-        "Governance gate before on-site deployment: membership-inference leakage audit plus clinical and legal review",
-        "Developing privacy-preserving federated continual learning methods and an open-source benchmark toolkit; work in progress on activation and rank-code communication protocols"
+        "FLIP-IT: lead developer of the Flower application for federated training of chronic kidney disease risk models in general practices (NEXT.IN.NRW-funded, with Dr. Moon Kim)",
+        "Federated agents: ongoing project on federating agent processes in the semantic space, including continual learning (with Prof. Michael Kamp)",
+        "Ring of FHIR: lead a prototype server that lets an agent run aggregate-only cohort queries on FHIR data",
+        "Medical VQA data: lead the plan to turn the group's data pipelines into containerized, reproducible workflows",
+        "Course materials: co-developer, with Frederic Jonske, for Data Science and Python (Datenpraktikum) at TU Dortmund University, Winter 2026/27"
       ]
     },
     {
@@ -59,7 +58,7 @@
       "endDate": "2026-06-30",
       "summary": "Two-year appointment, completed June 2026. Primary instructor for 10 data science, statistics, and science courses reaching more than 550 graduate and undergraduate students; capstone supervision; curriculum development; educational research.",
       "highlights": [
-        "Courses include Data Visualization (DSCI 531), Probability (DSCI 551, STAT 302), Databases and SQL (DSCI 513), and Communication and Argumentation (DSCI 542)",
+        "Courses include Data Visualization (DSCI 531), Probability (DSCI 551, STAT 302), Databases and Data Retrieval (DSCI 513), and Communication and Argumentation (DSCI 542)",
         "PrairieLearn assessment and rubric design; Quarto-based course websites; lecture materials on data visualization (Altair, ggplot2), simulation, and AI literacy",
         "Evaluator for MDS capstone presentations with industry partners including Clarius Mobile Health and VRIFY Technology",
         "Department of Statistics EDI Seminar Series coordinator; SEDI Committee postdoctoral representative (Sep 2025 - Jun 2026)"
@@ -307,7 +306,7 @@
     },
     {
       "name": "Rethinking AI in youth mental health: promise, perils, and ethical integration",
-      "publisher": "International Journal of Mental Health Systems 20(1)",
+      "publisher": "International Journal of Mental Health Systems 20(1), 19",
       "releaseDate": "2026-01-01",
       "url": "https://doi.org/10.1186/s13033-026-00714-z"
     },
@@ -362,7 +361,7 @@
     {
       "name": "Egyptian students open to digital mental health care: Cross-sectional survey",
       "publisher": "JMIR Formative Research 6(3), e31727",
-      "releaseDate": "2023-01-01",
+      "releaseDate": "2022-03-21",
       "url": "https://doi.org/10.2196/31727"
     },
     {
@@ -396,6 +395,12 @@
       "url": ""
     },
     {
+      "name": "Artificial intelligence in mental health",
+      "publisher": "Invited sole-author chapter in Z. Yan & X. Fu (Eds.), Cambridge Handbook of Psychology and Artificial Intelligence (Cambridge University Press), in preparation (outline accepted)",
+      "releaseDate": "2026-09-01",
+      "url": ""
+    },
+    {
       "name": "Personal and educational experiences of medical students on attitudes towards psychiatry",
       "publisher": "Research Square, preprint",
       "releaseDate": "2022-01-01",
@@ -404,34 +409,41 @@
   ],
   "projects": [
     {
-      "name": "FLIP-IT, Federated learning for medical data",
+      "name": "FLIP-IT, federated learning for medical data",
       "startDate": "2026-07-01",
       "endDate": "",
-      "summary": "IKIM, University Hospital Essen; NEXT.IN.NRW-funded. Federated Learning in Practice Networks, co-funded by the European Union and North Rhine-Westphalia, builds infrastructure for decentralized training of medical AI across general practices in NRW (consortium: IKIM, docport, Flower Labs, KVWL, KVNO; project lead: Dr. Nicolas Conze). I build federated chronic kidney disease risk prediction (P(CKD stage >= 3)) on the Flower framework, with a privacy design of patient-level DP-SGD and SecAgg+ secure aggregation, FedAvg, an RDP privacy accountant with one global (ε, δ) target and per-practice noise calibration, per-round monitoring of global and worst-practice AUROC and sensitivity, and a governance gate with membership-inference leakage audit and clinical and legal review before on-site deployment. With Prof. Jens Kleesiek, Prof. Michael Kamp, and Dr. Moon Kim. Project site: https://www.flipit-research.network/"
+      "summary": "Federated Learning in Practice Networks: software that lets general practices in North Rhine-Westphalia train a shared chronic kidney disease risk model while each practice keeps its own patient records. Funded through NEXT.IN.NRW; partners are IKIM, docport, Flower Labs, KVWL, and KVNO (project lead: Dr. Nicolas Conze). I am open to collaborations on testing federated learning algorithms in the live healthcare clinics of FLIP-IT.",
+      "url": "https://www.flipit-research.network/"
     },
     {
-      "name": "Brain-inspired federated continual learning for healthcare AI",
-      "startDate": "2026-07-01",
+      "name": "Federating agent processes in the semantic space",
+      "startDate": "2026-10-01",
       "endDate": "",
-      "summary": "Privacy-preserving federated continual learning algorithms (federated synaptic consolidation, federated hippocampal replay, predictive-coding federated learning) that let clinical models learn continuously from distributed hospital data without catastrophic forgetting; open-source benchmark toolkit."
+      "summary": "Ongoing project with Prof. Michael Kamp. Includes work on continual learning."
     },
     {
-      "name": "Activation and rank-code communication protocols for federated learning",
-      "startDate": "2026-07-01",
+      "name": "Medical VQA data pipelines",
+      "startDate": "2026-11-01",
       "endDate": "",
-      "summary": "Federated protocols in which clients communicate activation or rank codes (which units fire, and in what order) instead of model parameters, with pre-registered control arms and explicit communication-bitrate accounting."
+      "summary": "Lead of the plan to turn IKIM's medical visual question answering data pipelines into containerized, reproducible workflows. Local prototypes exist; the plan is under group review."
+    },
+    {
+      "name": "Ring of FHIR (fhir-cohort-mcp)",
+      "startDate": "2026-08-13",
+      "endDate": "",
+      "summary": "Lead and co-developer of a prototype read-only Model Context Protocol (MCP) server for aggregate cohort queries on FHIR data, demonstrated on synthetic data."
     },
     {
       "name": "RAMP, Risk Assessment and Management Platform",
       "startDate": "2019-01-01",
       "endDate": "2024-12-31",
-      "summary": "Health Canada, Substance Use and Addictions Program. $1,407,790, Co-Investigator. An online overdose risk score with tailored feedback."
+      "summary": "Health Canada, Substance Use and Addictions Program. CAD 1,407,790, Co-Investigator. An online overdose risk score with tailored feedback."
     },
     {
       "name": "HAVA, Maritime criminal detection system",
       "startDate": "2025-07-01",
       "endDate": "2025-10-01",
-      "summary": "With Clause Technology and NCIS. Agentic system for detecting illegal fishing and maritime criminal behaviour: automated web scraping, NLP incident classification, BERT/NER entity resolution of vessels, locations, and organizations, LLM-assisted de-duplication, and a Dockerized MongoDB/PostgreSQL deployment."
+      "summary": "With Clause Technology and Nautical Crime Investigation Services (NCIS). Agentic system for detecting illegal fishing and maritime criminal behaviour: automated web scraping, NLP incident classification, BERT/NER entity resolution of vessels, locations, and organizations, LLM-assisted de-duplication, and a Dockerized MongoDB/PostgreSQL deployment."
     }
   ],
   "skills": [
@@ -449,34 +461,43 @@
       "name": "Machine Learning",
       "keywords": [
         "PyTorch",
+        "XGBoost",
         "TensorFlow",
         "scikit-learn",
         "BERT/transformers",
-        "NLP"
+        "NLP",
+        "VLMs"
       ]
     },
     {
       "name": "Federated Learning",
       "keywords": [
-        "Flower framework",
-        "federated pipeline design",
-        "communication-efficient distributed training"
+        "Flower",
+        "SecAgg+",
+        "patient-level DP-SGD",
+        "federated Newton and shared-tree protocols",
+        "privacy-preserving distributed training"
       ]
     },
     {
-      "name": "LLM Tooling",
+      "name": "LLM and Agent Tooling",
       "keywords": [
-        "LiteLLM gateway configuration for agentic coding tools",
+        "Model Context Protocol (MCP) servers",
+        "vLLM",
+        "LiteLLM gateway configuration",
         "LLM-assisted data pipelines"
       ]
     },
     {
-      "name": "Data and DevOps",
+      "name": "Clinical Data and MLOps",
       "keywords": [
+        "HL7 FHIR (HAPI, FHIR on PostgreSQL)",
+        "Kubeflow",
         "PostgreSQL",
         "MongoDB",
         "Docker",
-        "AWS (basics)",
+        "uv",
+        "AWS/S3",
         "Git"
       ]
     },
@@ -485,6 +506,7 @@
       "keywords": [
         "Cumulative link mixed models",
         "Stuart-Maxwell tests",
+        "DeLong tests",
         "meta-analysis (Covidence)",
         "SPSS",
         "SAS (basics)"
@@ -495,6 +517,7 @@
       "keywords": [
         "PrairieLearn",
         "Quarto",
+        "LaTeX",
         "JupyterLab",
         "RStudio",
         "Altair",
@@ -525,17 +548,19 @@
       "name": "Methods",
       "keywords": [
         "Federated and continual learning",
-        "Privacy-preserving and communication-efficient distributed training",
-        "Deep learning",
+        "Privacy-preserving distributed training (DP-SGD, SecAgg+)",
+        "Federating agent processes in the semantic space",
+        "Medical imaging data pipelines",
         "Clinical prediction and risk modelling",
-        "Natural language processing and large language model tooling",
+        "Natural language processing and Model Context Protocol (MCP) tooling",
         "Statistical modelling and meta-analysis"
       ]
     },
     {
       "name": "Applications",
       "keywords": [
-        "Federated learning for medical data",
+        "Federated learning for primary care",
+        "Medical visual question answering",
         "Addiction psychiatry and the overdose crisis",
         "Digital and youth mental health",
         "Clinical decision support",

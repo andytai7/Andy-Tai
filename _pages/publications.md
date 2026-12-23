@@ -1,10 +1,10 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
-description: Peer-reviewed publications and preprints in reverse chronological order.
+title: Publications
+description: Journal articles, workshop papers, preprints, and my dissertation, newest first.
 nav: true
-nav_order: 3
+nav_order: 2
 ---
 
 <!-- _pages/publications.md -->

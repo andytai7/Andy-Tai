@@ -1,6 +1,6 @@
 ---
 layout: course
-title: "DSCI 513: Databases and SQL for Data Science"
+title: "DSCI 513: Databases and Data Retrieval"
 description: Relational databases, SQL querying, data modeling, and retrieval pipelines for data science practice.
 instructor: Andy Tai
 year: 2024-2026

@@ -14,9 +14,9 @@ Accuracy treats every error as equivalent. Two systems with identical accuracy a
 
 This is the starting point of my Grand Challenges submission to [AXIOM 2026](https://axiom-neurips2026.github.io/), *Foundations of Efficient Deep Learning*, a NeurIPS 2026 workshop, with Nico Kallenberg, Jens Kleesiek, and Michael Kamp. The paper argues that severity labels, expert judgments of the harm done by a particular wrong answer, are a missing evaluation primitive. ["Measuring Severity" is on OpenReview](https://openreview.net/forum?id=AFWMSe0WOT), accepted to the Grand Challenges track.
 
-The proposal itself is compact. Define s_i(ŷ, y) = 1 where predicting ŷ on instance i when the truth is y is an error that experts judge harmful. Then a severe error rate
+The proposal itself is compact. Define <em>s<sub>i</sub></em>(ŷ, y) = 1 where predicting ŷ on instance i when the truth is y is an error that experts judge harmful. Then a severe error rate
 
-E = (1/N) Σᵢ 1[ŷᵢ ≠ yᵢ] · s_i(ŷᵢ, yᵢ)
+<p class="post-formula"><em>E</em> = (1/<em>N</em>) Σ<sub><em>i</em></sub> 1[ŷ<sub><em>i</em></sub> ≠ <em>y</em><sub><em>i</em></sub>] · <em>s<sub>i</sub></em>(ŷ<sub><em>i</em></sub>, <em>y</em><sub><em>i</em></sub>)</p>
 
 is the fraction of all instances answered unacceptably. Reported as a pair with accuracy A, (A, E) says how often a model fails and how often it fails badly; the ratio E/(1−A) is the share of its mistakes that are severe.
 
@@ -24,9 +24,9 @@ Two existing approaches are special cases of this. Instance-level costs attach o
 
 The missing primitive is felt most strongly in efficiency research. Compression, quantization, and adaptive inference are selected and compared on accuracy, yet what a compressed model forgets is not random: errors concentrate on particular instances and classes [Hooker et al., 2019]. Without severity labels, choosing the cheaper model is a blind trade between compute and harm. Existing weights derived from annotator disagreement measure how contested a case is, not how much harm a wrong answer does, and the two can point in opposite directions.
 
-Where costs are measurable they are used, as in fraud detection. Where cost is a judgment, evaluation has no input to run on. Direct severity annotation exists today only in radiology report generation. Our plan is to build a first instance in a clinical setting at a university hospital, combining three assets: a FHIR-based database spanning specialties, an annotation facility staffed by practicing clinicians and senior medical students, and access to documented incident records. One question we hope to answer is whether severity and case ambiguity correlate. The actionable region is their intersection, where the model makes the uncontested, severe errors.
+Where costs are measurable they are used, as in fraud detection. Where cost is a judgment, evaluation has no input to run on. Direct severity annotation exists today only in radiology report generation. The paper proposes building a first instance in a clinical setting at a university hospital, combining three assets: a FHIR-based database spanning specialties, an annotation facility staffed by practicing clinicians and senior medical students, and documented incident records. One open question is whether severity and case ambiguity correlate. The actionable region is their intersection, where the model makes the uncontested, severe errors.
 
-We will present the argument in Paris on December 13. Comments and critique are welcome on [OpenReview](https://openreview.net/forum?id=AFWMSe0WOT).
+I presented the argument at AXIOM in Paris on December 13, 2026. Comments and critique are still welcome on [OpenReview](https://openreview.net/forum?id=AFWMSe0WOT).
 
 ## References
 

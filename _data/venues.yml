@@ -1,13 +1,59 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
-
 "AXIOM":
   url: https://axiom-neurips2026.github.io/
-  color: "#6a0dad"
+  color: "#1F3A5F"
+
+"EAAI":
+  url: https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence
+  color: "#1F3A5F"
+
+"IJMHS":
+  url: https://ijmhs.biomedcentral.com/
+  color: "#1E5B63"
+
+"WIREs":
+  url: https://wires.onlinelibrary.wiley.com/journal/19390068
+  color: "#2B547E"
+
+"JECP":
+  url: https://onlinelibrary.wiley.com/journal/13652753
+  color: "#1E5B63"
+
+"JMIR":
+  url: https://formative.jmir.org/
+  color: "#2B547E"
+
+"CJP":
+  url: https://journals.sagepub.com/home/cpa
+  color: "#354175"
+
+"JALL":
+  url: https://journal.aall.org.au/
+  color: "#2F4F6F"
+
+"DH":
+  url: https://journals.sagepub.com/home/dhj
+  color: "#1E5B63"
+
+"DSPL":
+  url: https://journals.sagepub.com/home/dsp
+  color: "#354175"
+
+"IJMHP":
+  url: https://www.techscience.com/journal/IJMHP
+  color: "#2F4F6F"
+
+"EIP":
+  url: https://onlinelibrary.wiley.com/journal/17517893
+  color: "#1E5B63"
+
+"AIM":
+  url: https://www.sciencedirect.com/journal/artificial-intelligence-in-medicine
+  color: "#1F3A5F"
+
+"Preprint":
+  url: https://www.researchsquare.com/
+  color: "#526071"
+
+"PhD Thesis":
+  url: http://hdl.handle.net/2429/87759
+  color: "#1F3A5F"

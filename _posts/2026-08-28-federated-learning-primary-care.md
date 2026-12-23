@@ -2,7 +2,7 @@
 layout: post
 title: "Federated Learning for Primary Care: Training Models Without Moving Data"
 date: 2026-08-28 12:00:00+0200
-description: "Most medical AI is built in hospitals. FLIP-IT deliberately targets primary care: we train models inside general practices, where routine data actually lives."
+description: "Most medical AI is built in hospitals. FLIP-IT deliberately targets primary care: it builds the infrastructure to train models inside general practices, where routine data actually lives."
 author: Andy Man Yeung Tai
 tags: federated-learning medical-ai privacy
 categories: research
@@ -16,7 +16,7 @@ In Germany, as in most health systems, routine medicine happens in small general
 
 I work on the opposite approach. [FLIP-IT](https://www.flipit-research.network/) (Federated Learning in Practice Networks) is building an infrastructure for decentralized training of medical AI models directly in the outpatient practice network: general practices across North Rhine-Westphalia. The project is co-funded by the European Union and the state of North Rhine-Westphalia (Ministry of Economic Affairs, Industry, Climate Action and Energy).
 
-The core mechanism is federated learning. Instead of moving data to the model, we move the model to the data. Each practice trains a copy of the model on its own patient records; only the model updates come back; a server aggregates them into one shared model; and this repeats for many rounds. No patient record ever leaves the practice. This is what the project calls privacy by design: the data stays on local systems not as an afterthought, but as the architecture.
+The core mechanism is federated learning. Instead of moving data to the model, we move the model to the data. Each practice trains a copy of the model on its own patient records; only model updates and summary statistics come back; a server combines the updates into one shared model; and this repeats for several rounds. No patient record ever leaves the practice. This is what the project calls privacy by design: the system is built so that the data stays in the practice.
 
 Three reasons justify going to this trouble:
 
@@ -24,11 +24,13 @@ Three reasons justify going to this trouble:
 2. Generalization. A model trained across many independent practices learns from genuinely diverse populations and record-keeping styles, instead of one hospital's quirks.
 3. Consent and compliance. Keeping data in the practice avoids most of the data-transfer problem, but it creates its own legal and technical groundwork, which is a research question in its own right.
 
-Concretely, FLIP-IT develops AI models for the early detection of complications in chronic diseases such as diabetes, COPD, and coronary heart disease, trained across this practice network. The work is organized into three work packages: **LEGAL** (privacy-compliant contract frameworks and guidelines for federated learning in outpatient care), **DATA** (the data infrastructure and quality side), and **NETWORK** (the federated training platform itself). Partners: [IKIM](https://ikim.uk-essen.de/) at University Medicine Essen, [docport GmbH](https://www.docport.de/), [Flower Labs](https://flower.ai/), and the physician associations [KVWL](https://www.kvwl.de/) and [KVNO](https://www.kvno.de/). We build on the Flower framework. I work on it with Prof. Jens Kleesiek and Dr. Moon Kim at IKIM, with project lead Dr. Nicolas Conze, and with Prof. Michael Kamp and his lab at TU Dortmund.
+Concretely, FLIP-IT develops AI models for the early detection of complications in chronic diseases such as diabetes, COPD, and coronary heart disease, to be trained across this practice network. The work is organized into four work packages: data harmonisation and infrastructure, a risk model for chronic kidney disease, staff training and a pilot in general practices, and evaluation and publication. Legal and governance work runs across all four. Partners: [IKIM](https://ikim.uk-essen.de/) at University Medicine Essen, [docport GmbH](https://www.docport.de/), [Flower Labs](https://flower.ai/), and the physician associations [KVWL](https://www.kvwl.de/) and [KVNO](https://www.kvno.de/). We build on the Flower framework. I work on it with Prof. Jens Kleesiek and Dr. Moon Kim at IKIM, with project lead Dr. Nicolas Conze, and with Prof. Michael Kamp and his lab at TU Dortmund.
 
 Simple to say, hard to do. Every practice's data looks different, the practices are small sites with modest compute and bandwidth, and even model updates can leak information if you are careless. Most of my working time goes to these three problems.
 
 If you run a practice and want to join, or want to propose a study on the infrastructure, the project website has dedicated entry points for both: [flipit-research.network](https://www.flipit-research.network/). I will write up technical details as results come in. If you work on the same problems, I am happy to talk.
+
+_Correction, December 2026: an earlier version of this post listed three work packages; the project has four, with legal and governance work across all of them. I also corrected what leaves a practice (model updates and summary statistics) and made clear that the infrastructure is still being built._
 
 ## References
 

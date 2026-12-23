@@ -36,7 +36,7 @@ I was also volunteering during these years. At Toronto Western I worked with eld
 
 In 2018 I moved back to Vancouver. After a short stint in Clare Beasley's lab at BC Children's Hospital, classifying microglia in brain tissue from people with bipolar disorder and schizophrenia, I joined Michael Krausz's Addiction and Concurrent Disorders Group at UBC. That is where I found the research I wanted to do.
 
-I worked on WalkAlong, a youth mental health platform, and on RAMP, the Risk Assessment and Management Platform, funded by Health Canada's Substance Use and Addictions Program, on which I became a Co-Investigator. My PhD in Neuroscience used the BC Provincial Overdose Cohort (2015 to 2019, 36,679 people) to predict overdose risk from routine administrative and clinical data. The best models reached 91.12 per cent AUROC for general overdose prediction.
+I worked on WalkAlong, a youth mental health platform, and on RAMP, the Risk Assessment and Management Platform, funded by Health Canada's Substance Use and Addictions Program, on which I became a Co-Investigator. My PhD in Neuroscience used the BC Provincial Overdose Cohort (2015 to 2019, with 36,679 overdose cases) to predict overdose risk from routine administrative and clinical data. The best models reached 91.12 per cent AUROC for general overdose prediction.
 
 The result I remember most is not the number. It is a pattern I saw again and again. A clinician asks a question, and it takes months of extraction, cleaning and statistics before an answer comes back, even though the data were there all along. By the time the answer arrives, the question has often moved on.
 
@@ -52,9 +52,9 @@ My own first year at university taught me how easily a capable student can fall 
 
 ## Moving to Essen
 
-In July 2026 I moved to Germany to join the Institute for Artificial Intelligence in Medicine (IKIM) at University Hospital Essen. I work on FLIP-IT, a project that trains prediction models for chronic kidney disease inside general practices, so that patient data never leave the practice. The project brings together clinical AI with Jens Kleesiek and learning theory with Michael Kamp at the Lamarr Institute and TU Dortmund. (I wrote about FLIP-IT in [an earlier post](/Andy-Tai/blog/2026/federated-learning-primary-care/).)
+In July 2026 I moved to Germany to join the Institute for Artificial Intelligence in Medicine (IKIM) at University Hospital Essen. I work on FLIP-IT, a project that builds the software to train prediction models for chronic kidney disease inside general practices, so that patient data never leave the practice. The project brings together clinical AI with Jens Kleesiek and learning theory with Michael Kamp at the Lamarr Institute and TU Dortmund. (I wrote about FLIP-IT in [an earlier post](/Andy-Tai/blog/2026/federated-learning-primary-care/).)
 
-Essen was the right place for a simple reason. The hospital runs its own FHIR data platform and its own compute, and it treats data protection as part of the engineering rather than as paperwork. That makes it possible to build methods on real data under real governance.
+Essen was the right place for a simple reason. The hospital runs its own FHIR data platform and its own compute, and it treats data protection as part of the engineering rather than as paperwork. That makes it possible, with the right approvals, to build methods on real data.
 
 ## What I have learned
 

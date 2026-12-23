@@ -1,0 +1,843 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+@use "sass:math";
+@use "sass:string";
+
+@use "variables" with (
+  $max-content-width: {{site.max_width | default: "960px"}}
+);
+
+@use "themes";
+@use "layout";
+
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* ============================================================================
+ * Andy Tai: Academic Editorial Design System
+ * Palette aligned with Charter LaTeX CV (#1F3A5F Deep Academic Navy)
+ * Typography: Source Serif 4 (display/headings) + Inter (body) + JetBrains Mono
+ * ============================================================================ */
+
+:root {
+  --global-bg-color: #fcfcfd;
+  --global-card-bg-color: #ffffff;
+  --global-text-color: #1a202c;
+  --global-text-color-light: #526071;
+  --global-theme-color: #1f3a5f;
+  --global-hover-color: #2b5482;
+  --global-hover-text-color: #ffffff;
+  --global-divider-color: rgba(15, 23, 42, 0.09);
+  --global-code-bg-color: rgba(31, 58, 95, 0.06);
+  --global-footer-bg-color: #f4f6f9;
+  --global-footer-text-color: #526071;
+  --global-footer-link-color: #1f3a5f;
+  --global-highlight-color: #1f3a5f;
+  --surface-subtle: #f5f7fa;
+  --card-border-color: rgba(15, 23, 42, 0.09);
+  --card-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --nav-bg-glass: rgba(252, 252, 253, 0.86);
+  --badge-cv-bg: #1f3a5f;
+  --badge-cv-text: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #0d131f;
+  --global-card-bg-color: #131c2e;
+  --global-text-color: #e6edf6;
+  --global-text-color-light: #94a3b8;
+  --global-theme-color: #6cb4ee;
+  --global-hover-color: #93c9f7;
+  --global-hover-text-color: #0d131f;
+  --global-divider-color: rgba(148, 163, 184, 0.16);
+  --global-code-bg-color: rgba(108, 180, 238, 0.12);
+  --global-footer-bg-color: #090e17;
+  --global-footer-text-color: #94a3b8;
+  --global-footer-link-color: #6cb4ee;
+  --global-highlight-color: #6cb4ee;
+  --surface-subtle: #111929;
+  --card-border-color: rgba(148, 163, 184, 0.14);
+  --card-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.18);
+  --card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --nav-bg-glass: rgba(13, 19, 31, 0.84);
+  --badge-cv-bg: #264a78;
+  --badge-cv-text: #f0f6ff;
+}
+
+/* --- Base Typography --- */
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: 0 !important;
+}
+
+p,
+li,
+td,
+.font-weight-light {
+  font-weight: 400 !important;
+}
+
+h1,
+h2,
+h3,
+.post-title,
+.navbar-brand {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+}
+
+h1,
+.post-title {
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+h2 {
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color 0.16s ease,
+    opacity 0.16s ease,
+    border-color 0.16s ease;
+}
+
+/* --- Navbar Glassmorphism & Hierarchy --- */
+
+#navbar {
+  background-color: var(--nav-bg-glass) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--global-divider-color);
+  box-shadow: none !important;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+#navbar .navbar-brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+#navbar .navbar-nav .nav-item .nav-link {
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  padding: 0.4rem 0.65rem;
+}
+
+#navbar .navbar-nav .nav-item.active > .nav-link {
+  color: var(--global-theme-color) !important;
+  font-weight: 600;
+}
+
+/* Between the hamburger breakpoint and desktop the full menu needs a tighter fit */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #navbar .navbar-nav .nav-item .nav-link {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.42rem;
+  }
+
+  #navbar #search-toggle .nav-link {
+    font-size: 0;
+    white-space: nowrap;
+  }
+
+  #navbar #search-toggle .nav-link i {
+    font-size: 0.95rem;
+  }
+}
+
+/* --- Homepage Hero & Profile --- */
+
+.post-header {
+  margin-bottom: 1.75rem;
+}
+
+.post-header .post-title {
+  font-size: 2.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-header .desc {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--global-text-color-light);
+  max-width: 68ch;
+}
+
+.profile {
+  margin-left: 1.75rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.profile img {
+  border-radius: 12px !important;
+  border: 1px solid var(--card-border-color);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+}
+
+.profile .more-info {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif !important;
+  font-size: 0.84rem !important;
+  line-height: 1.55 !important;
+  color: var(--global-text-color-light);
+  margin-top: 0.85rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--global-theme-color);
+}
+
+.profile .more-info p {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif !important;
+  font-weight: 400 !important;
+  margin-bottom: 0.25rem;
+  color: var(--global-text-color-light);
+}
+
+.profile .more-info a {
+  font-weight: 500;
+}
+
+.profile-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.profile-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  border: 1px solid var(--card-border-color);
+  background: var(--global-card-bg-color);
+  color: var(--global-theme-color) !important;
+  transition: all 0.16s ease;
+}
+
+.profile-cta-btn:hover {
+  background: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-hover-text-color) !important;
+  transform: translateY(-1px);
+}
+
+.profile-cta-btn--primary {
+  background: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-hover-text-color) !important;
+}
+
+.profile-cta-btn--primary:hover {
+  background: var(--global-hover-color);
+  border-color: var(--global-hover-color);
+  opacity: 0.96;
+}
+
+/* Homepage Research Pillars */
+
+.research-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.85rem 0 2.25rem 0;
+  clear: both;
+}
+
+@media (max-width: 768px) {
+  .research-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The theme floats the photo beside the text from 576px up: drop its margin only below that */
+@media (max-width: 575.98px) {
+  .profile {
+    margin-left: 0 !important;
+  }
+}
+
+.research-pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem;
+  border-radius: 10px;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--card-border-color);
+  box-shadow: var(--card-shadow-sm);
+  text-decoration: none !important;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.research-pillar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--global-theme-color);
+}
+
+.research-pillar-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--global-theme-color);
+  margin-bottom: 0.35rem;
+}
+
+.research-pillar-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.research-pillar-desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--global-text-color-light);
+  margin: 0;
+}
+
+/* Homepage Section Headings (News, Latest Posts, Selected Publications) */
+
+.post > article > h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  font-size: 1.5rem;
+}
+
+.post > article > h2 a {
+  color: var(--global-text-color) !important;
+  text-decoration: none !important;
+  text-transform: capitalize;
+}
+
+.post > article > h2 a:hover {
+  color: var(--global-theme-color) !important;
+}
+
+/* News & Latest Posts Tables */
+
+.news table tr td,
+.news table tr th,
+.latest-posts table tr td,
+.latest-posts table tr th {
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.news table tr:first-child td,
+.news table tr:first-child th,
+.latest-posts table tr:first-child td,
+.latest-posts table tr:first-child th {
+  border-top: none;
+}
+
+.news table th,
+.latest-posts table th {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .news table th,
+  .latest-posts table th {
+    font-size: 0.72rem;
+    padding-right: 0.65rem !important;
+  }
+
+  .news .table-responsive {
+    max-height: none !important;
+  }
+}
+
+/* Homepage Social Icons */
+
+.social {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.social .contact-icons {
+  font-size: 1.65rem !important;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.social .contact-icons a {
+  color: var(--global-text-color-light);
+  transition:
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.social .contact-icons a:hover {
+  color: var(--global-theme-color) !important;
+  transform: translateY(-2px);
+}
+
+.social .contact-icons a i::before {
+  color: inherit !important;
+}
+
+/* --- Unified Card Architecture (Projects, Teaching, CV, Blog) --- */
+
+.card {
+  background-color: var(--global-card-bg-color) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--card-shadow-sm) !important;
+  overflow: hidden;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.card.hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover) !important;
+  border-color: var(--global-theme-color) !important;
+}
+
+/* --- Projects Page --- */
+
+.projects h2.category {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--global-text-color-light) !important;
+  border-bottom: 1px solid var(--global-divider-color) !important;
+  padding-bottom: 0.4rem;
+  margin-top: 2.2rem;
+  margin-bottom: 1.25rem;
+  text-align: left !important;
+}
+
+.projects .grid-sizer,
+.projects .grid-item {
+  margin-bottom: 1.25rem;
+}
+
+.projects .card figure,
+.projects .card picture {
+  margin: 0 !important;
+  display: block;
+}
+
+.projects .card img.card-img-top,
+.projects .card .card-img-top img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--card-border-color);
+}
+
+.projects .card .card-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.projects .card .card-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--global-text-color);
+  margin-bottom: 0.45rem;
+  text-transform: none !important;
+}
+
+.projects .card .card-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--global-text-color-light);
+  margin-bottom: 0;
+}
+
+.projects a:hover {
+  text-decoration: none;
+}
+
+/* --- Publications --- */
+
+.publications h2.bibliography {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--global-text-color-light) !important;
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: 2.25rem;
+  padding-top: 0.75rem;
+}
+
+.publications ol.bibliography li {
+  margin-bottom: 1.35rem;
+}
+
+.publications ol.bibliography li .title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.publications ol.bibliography li .abbr abbr {
+  border-radius: 5px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.55rem;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+.publications ol.bibliography li .links a.btn {
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--card-border-color);
+  color: var(--global-text-color);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  background: var(--global-theme-color) !important;
+  border-color: var(--global-theme-color) !important;
+  color: var(--global-hover-text-color) !important;
+}
+
+#bibsearch {
+  border-radius: 8px !important;
+  border: 1px solid var(--card-border-color) !important;
+  background: var(--global-card-bg-color) !important;
+  padding: 0.55rem 0.9rem !important;
+  font-size: 0.95rem !important;
+  color: var(--global-text-color) !important;
+}
+
+#bibsearch:focus {
+  border-color: var(--global-theme-color) !important;
+  box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.14) !important;
+  outline: none;
+}
+
+/* --- CV Page --- */
+
+.cv .card {
+  margin-bottom: 1.25rem;
+}
+
+.cv .card .card-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+  margin-bottom: 0.85rem;
+}
+
+.cv .badge.danger-color-dark,
+.cv .badge {
+  background-color: var(--badge-cv-bg) !important;
+  color: var(--badge-cv-text) !important;
+  border-radius: 5px !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  padding: 0.3rem 0.5rem !important;
+  box-shadow: none !important;
+}
+
+.cv .list-group-item {
+  background-color: transparent !important;
+  border-color: var(--global-divider-color) !important;
+  list-style: none;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* The theme prints entry summaries as inline-styled italic h6: set them as body text */
+.cv .list-group-item h6[style*="italic"] {
+  font-family: "Inter", sans-serif;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+  color: var(--global-text-color-light);
+}
+
+/* Long values such as the site address otherwise run past the card on phones */
+.cv .table-cv td:last-child {
+  overflow-wrap: anywhere;
+}
+
+.cv .date-column table.table-cv,
+.cv .date-column table.table-cv td {
+  border: 0 !important;
+  margin-bottom: 0;
+}
+
+.cv .date-column p.location {
+  white-space: normal;
+  line-height: 1.35;
+  margin: 0.3rem 0 0;
+  color: var(--global-text-color-light);
+}
+
+.cv-download-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1.5rem 0;
+}
+
+/* --- Teaching Page (theme markup: .course-list > .course-item) --- */
+
+.courses .year {
+  font-size: 1.35rem;
+  color: var(--global-text-color-light);
+  margin-top: 2.2rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.4rem;
+}
+
+.courses .course-list {
+  gap: 1rem;
+}
+
+.courses .course-item {
+  border-radius: 10px;
+  border: 1px solid var(--card-border-color);
+  background: var(--global-card-bg-color);
+  box-shadow: var(--card-shadow-sm);
+  padding: 1.05rem 1.2rem;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.courses .course-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--global-theme-color);
+}
+
+.courses .course-title {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.courses .course-meta {
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.courses .course-description {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.courses .course-description p {
+  color: var(--global-text-color-light);
+}
+
+/* --- Blog Page --- */
+
+.blog-header-clean {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.blog-header-clean h1 {
+  font-size: 2.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.blog-header-clean p {
+  color: var(--global-text-color-light);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.post-list li {
+  border-bottom: 1px solid var(--global-divider-color);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.post-list li:first-child {
+  padding-top: 0.5rem;
+}
+
+.post-list li:last-child {
+  border-bottom: none;
+}
+
+.post-list .post-list-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.post-list .post-title {
+  color: var(--global-text-color);
+}
+
+.post-list .post-title:hover {
+  color: var(--global-theme-color);
+}
+
+.post-list .post-meta,
+.post-list .post-tags {
+  font-size: 0.84rem;
+  color: var(--global-text-color-light);
+}
+
+.post-list .post-tags a {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border-color);
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.post-list .post-tags a:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+
+/* --- Project and post figures --- */
+
+.flipit-diagram {
+  display: block;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+.post-formula {
+  text-align: center;
+  font-size: 1.05rem;
+  margin: 1.1rem 0;
+}
+
+/* --- Keyboard focus and BibTeX contrast --- */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .publications .highlight .nc {
+  color: #93c9f7;
+}
+
+html:not([data-theme="dark"]) .publications .highlight .na {
+  color: #006d6d;
+}
+
+/* --- Non-fixed Architectural Footer --- */
+
+footer.sticky-bottom,
+footer.fixed-bottom,
+footer {
+  background-color: var(--global-footer-bg-color) !important;
+  border-top: 1px solid var(--global-divider-color) !important;
+  color: var(--global-footer-text-color) !important;
+  font-size: 0.82rem !important;
+  padding: 1.25rem 0 !important;
+  margin-top: 3.5rem !important;
+}
+
+footer a {
+  color: var(--global-footer-link-color) !important;
+}

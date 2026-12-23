@@ -1,53 +1,50 @@
 ---
 layout: page
 title: "Federated Learning for Medical Data (FLIP-IT)"
-description: "Privacy-preserving machine learning across primary care practices, IKIM, University Hospital Essen"
-img: assets/img/Flipit-process.png
+description: "Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records"
+img: assets/img/project_flipit.jpg
 importance: 1
 category: research
 ---
 
-My current research at the **Institute for Artificial Intelligence in Medicine (IKIM)**, University Hospital Essen, is the **FLIP-IT** project: **Federated Learning in Practice Networks**. FLIP-IT builds an infrastructure for decentralized training of medical AI models directly in the outpatient practice network, general practices across North Rhine-Westphalia. The project is co-funded by the European Union and the state of North Rhine-Westphalia. Project site: [flipit-research.network](https://www.flipit-research.network/).
+**FLIP-IT** (Federated Learning in Practice Networks) builds an infrastructure for training medical AI models directly in the outpatient practice network, general practices across North Rhine-Westphalia. The project is funded through NEXT.IN.NRW and co-funded by the European Union and the state of North Rhine-Westphalia. Project site: [flipit-research.network](https://www.flipit-research.network/).
 
-## Privacy by design
+Within FLIP-IT I develop the application, built on the [Flower](https://flower.ai/) framework, for federated training of chronic kidney disease risk models. The model estimates a patient's risk that chronic kidney disease will develop or progress.
 
-Most medical AI is built by centralizing patient data. FLIP-IT does the opposite: instead of moving the data to the model, we move the model to the data. Patient records stay on local systems at each practice, and the data never leaves the building.
+## How it works
 
-The concrete guarantee is the **FLIP-IT deployment standard: patient-level DP-SGD with SecAgg+**. Every practice trains locally with differentially private stochastic gradient descent, and across rounds an **RDP accountant** tracks the composition of training against the privacy budget. Privacy is not tuned per clinic by hand: a rule-based server agent inventories the active SuperNodes and each practice's dataset size N, enforces one fixed global privacy target (ε, δ) for everyone, and runs the privacy calculator in reverse to derive a per-clinic plan, that clinic's own batch size and noise multiplier σ, which is dispatched to its SuperNode inside a Flower ConfigRecord. Large, mid-size, and small practices all receive the same ε guarantee regardless of size.
+Most medical AI is built by centralizing patient data. FLIP-IT does the opposite: instead of moving the data to the model, we move the model to the data. Patient records stay on a server inside each practice. What leaves the practice is model updates and summary statistics. The steps below describe what the application is built to do; for the current status, see the [project website](https://www.flipit-research.network/).
 
-On the way back, secure aggregation closes the last gap: the SuperLink's SecAgg+ unmasking opens only the practice-weighted sum of updates, so the server never sees an individual clinic's update.
+<img src="{{ '/assets/img/flipit-overview.svg' | relative_url }}" class="img-fluid rounded z-depth-1 flipit-diagram" width="720" height="400" alt="Three general practices keep their patient records and train locally. Each sends a model update to a central server, which combines the updates and returns one shared model.">
 
-{% include figure.liquid loading="eager" path="assets/img/Flipit-privacy.png" title="FLIP-IT privacy design" class="img-fluid rounded z-depth-1" %}
+1. **Prepare.** A pipeline converts practice records to pseudonymised FHIR resources (FHIR is a standard format for health data) on a server inside the practice. The application builds its features from those resources, using only what was known at each cutoff date.
+2. **Check.** Before training, each practice checks which time periods its data cover and whether it has enough patients and events to take part.
+3. **Train.** Each practice trains on its own records, and the server combines the updates. For logistic regression this means a few rounds of federated averaging, followed by federated Newton steps that bring the regression to its optimum.
+4. **Evaluate.** The shared model is tested in each practice on patients held out from training. Results are reported for the average and for the worst-performing practice, so that no small practice is hidden inside an average.
+5. **Score.** The application can write each risk score as a FHIR RiskAssessment to the practice's own server, marked as the output of a research model. The score is meant to inform the consultation; the doctor decides.
 
-<div class="caption">
-    The FLIP-IT deployment standard: patient-level DP-SGD with SecAgg+. One global (ε, δ) target, a per-clinic noise and batch plan from the RDP accountant, and only the practice-weighted sum ever visible server-side.
-</div>
+## Privacy
 
-## The end-to-end process
+Keeping records in the practice is the first protection. The application supports two more, and both are options set for each run:
 
-Training runs in rounds, but the full pipeline runs from practice onboarding to the consultation, in six stages:
+- **Differential privacy:** training clips each patient's contribution and adds noise, which limits how much any one patient can influence the model (patient-level DP-SGD).
+- **Secure aggregation:** the server sees only the sum of the practices' updates and cannot read a single practice's update (SecAgg+).
 
-1. **Join (one time, with practice IT).** The practice generates a private P-384 key pair; practice IT installs one Flower SuperNode pointed at the practice's own FHIR server, and the cohort is validated locally with our `ckd-fhir-extract` tool, which prints full exclusion accounting. On the consortium side, the admin runs the SuperLink with TLS and key-based admission and registers each practice's public key (`flwr supernode register`). Only registered practices can ever join a run, and any practice can be withdrawn.
-2. **Data and census.** Inside the practice, the Tomedo practice software exports nightly into the practice's own PostgreSQL / FHIR server; `extract_features.sql` builds the canonical 16-column feature contract as a pseudonymised extract, with no names, no identifiers, and no patient ID column. In round zero, each practice reports only its patient count N; the server agent enforces the agreed global (ε, δ) target and inverts the privacy accountant into each clinic's own (batch size, σ) plan.
-3. **Federated rounds.** Roughly ten rounds per cycle: each SuperNode receives the current global model, trains locally on its own cohort using DP-SGD under its own (batch, σ) plan, and returns a SecAgg+ masked update. The SuperLink unmasks only the weighted sum, applies FedAvg to produce the next global model, and every round logs global and worst-practice AUROC and sensitivity, so no small practice is hidden inside an average.
-4. **Approval.** A governance gate before anything ships: global and worst-practice metrics must clear the agreed floor, a membership-inference leakage audit is re-run on the final model, and clinical review (docport / IKIM / RUB) plus legal review (Jorzig & Partner) decide on release.
-5. **Deploy, with continuous oversight.** The approved model is exported as a JSON artifact paired with the practice-local scaler and delivered onto the practice machine, so scoring runs fully on-site with no server connection needed at consultation time. Every run stays logged at the SuperLink (rounds, ε spend, dual-level metrics); a practice can pause or leave at any time, its key is unregistered, and no data was ever held centrally. Later rounds refresh the model as cohorts evolve.
-6. **Consult.** At the point of care the clinician opens the local form, enters routine features, and gets P(CKD stage ≥ 3) with the practice's calibrated flag. High-risk patients are offered early diagnostics and guideline follow-up. The score informs the consultation; the doctor decides.
+A practice can keep its own privacy settings, which can only make a run stricter. Small patient counts are suppressed before anything leaves a practice.
 
-What a practice actually sees: a one-time agreement to join plus an install sheet for IT; no change to daily work during training; and, afterwards, the CKD risk score simply showing up as routine decision support in the consultation.
+## Models
 
-{% include figure.liquid loading="eager" path="assets/img/Flipit-process.png" title="FLIP-IT federated training process" class="img-fluid rounded z-depth-1" %}
+The application trains logistic regression, random forests, and gradient-boosted trees, and compares them on the same held-out patients. The two privacy options work with logistic regression and with a version of the tree models in which the practices send only sums for each leaf. The standard tree models do not support them.
 
-<div class="caption">
-    The FLIP-IT pipeline end to end: six stages from practice onboarding to the consultation. Green boxes run inside the practice trust boundary, blue boxes at the central consortium.
-</div>
+## The project
 
-## Work packages
+FLIP-IT is organized into four work packages, with legal and governance work running across all of them:
 
-- **LEGAL:** privacy-compliant contract frameworks and guidelines for federated learning in outpatient care
-- **DATA:** data infrastructure and data quality across the participating practices
-- **NETWORK:** the federated training platform itself
+1. Data harmonisation and infrastructure, led by docport
+2. The risk model for chronic kidney disease, led by IKIM
+3. Staff training and a twelve-month pilot in 25 to 30 practices
+4. Evaluation and publication
 
-## My work
+At the start of the project, 12 practices with more than 40 physicians were connected to FLIP-IT. The pilot is planned to begin in mid-2027 ([project website](https://www.flipit-research.network/blog/kick-off-rueckblick), November 2026). Release into practice use depends on clinical, legal, and ethical review. The broader aim is early detection of complications in chronic diseases such as diabetes, COPD, and coronary heart disease.
 
-Within FLIP-IT I build federated chronic kidney disease risk prediction across general practice clinics using the [Flower](https://flower.ai/) framework, as part of the project's broader aim: validated AI models for the early detection of complications in chronic diseases such as diabetes, COPD, and coronary heart disease. Supervised by Prof. Michael Kamp (Lamarr Institute / TU Dortmund University), with Prof. Jens Kleesiek (IKIM), Dr. Moon Kim (IKIM), and Dr. Nicolas Conze as project lead. Consortium partners: IKIM, [docport](https://www.docport.de/), [Flower Labs](https://flower.ai/), and the associations of statutory health insurance physicians of Westphalia-Lippe ([KVWL](https://www.kvwl.de/)) and North Rhine ([KVNO](https://www.kvno.de/)).
+I work on FLIP-IT with Prof. Jens Kleesiek and Dr. Moon Kim (IKIM) and Prof. Michael Kamp (Kamp Lab, Lamarr Institute / TU Dortmund University). Dr. Nicolas Conze is project lead. Consortium partners are IKIM, [docport](https://www.docport.de/), [Flower Labs](https://flower.ai/), and the associations of statutory health insurance physicians of Westphalia-Lippe ([KVWL](https://www.kvwl.de/)) and North Rhine ([KVNO](https://www.kvno.de/)).

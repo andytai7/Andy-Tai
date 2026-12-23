@@ -1,13 +1,13 @@
 ---
 layout: page
 title: "HAVA: Maritime Criminal Detection"
-description: "NLP pipeline for detecting illegal fishing and maritime criminal behaviour, built with Clause Technology and NCIS"
-img:
-importance: 3
+description: "Agentic system for detecting illegal fishing and maritime criminal behaviour, built with Clause Technology and Nautical Crime Investigation Services"
+img: assets/img/project_hava.jpg
+importance: 1
 category: industry
 ---
 
-While consulting with **Clause Technology**, in collaboration with **NCIS**, I built an automated system for detecting illegal fishing activity and maritime criminal behaviour from open-source reporting.
+While consulting with **Clause Technology**, in collaboration with **Nautical Crime Investigation Services (NCIS)**, I built an agentic system for detecting illegal fishing activity and maritime criminal behaviour from open-source reporting.
 
 - **Automated ingestion:** web scraping of incident reports with NLP-based classification
 - **Entity recognition:** BERT/NER pipelines for vessels, locations, and organizations, with LLM-assisted similarity de-duplication

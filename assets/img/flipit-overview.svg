@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">How FLIP-IT trains one model across practices</title>
+  <desc id="d">Three general practices keep their patient records and train locally. Each sends a model update to a central server, which combines the updates and returns one shared model.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1f3a5f"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1e7a72"/></marker>
+  </defs>
+  <rect width="720" height="400" rx="12" fill="#ffffff"/>
+  <rect x="200" y="24" width="320" height="82" rx="10" fill="#1f3a5f"/>
+  <text x="360" y="59" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">Central server</text>
+  <text x="360" y="86" text-anchor="middle" font-size="16" fill="#dbe6f3">combines updates into one shared model</text>
+  <g stroke-width="2.5" fill="none" stroke="#1f3a5f">
+    <path d="M112 232 244 114" marker-end="url(#a)"/>
+    <path d="M348 232V114" marker-end="url(#a)"/>
+    <path d="M584 232 452 114" marker-end="url(#a)"/>
+  </g>
+  <g stroke-width="2.5" fill="none" stroke="#1e7a72" stroke-dasharray="6 5">
+    <path d="M268 114 136 232" marker-end="url(#b)"/>
+    <path d="M372 114V232" marker-end="url(#b)"/>
+    <path d="M476 114 608 232" marker-end="url(#b)"/>
+  </g>
+  <text x="24" y="160" font-size="16" font-weight="500" fill="#1f3a5f">Model updates</text>
+  <text x="696" y="160" font-size="16" font-weight="500" text-anchor="end" fill="#1e7a72">Shared model</text>
+  <g fill="#f1f6f5" stroke="#1e7a72" stroke-width="1.5">
+    <rect x="24" y="240" width="208" height="112" rx="10"/>
+    <rect x="256" y="240" width="208" height="112" rx="10"/>
+    <rect x="488" y="240" width="208" height="112" rx="10"/>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="600" fill="#1a202c">
+    <text x="128" y="272">Practice A</text>
+    <text x="360" y="272">Practice B</text>
+    <text x="592" y="272">Practice C</text>
+  </g>
+  <g text-anchor="middle" font-size="15.5" fill="#445063">
+    <text x="128" y="302">Patient records stay here</text>
+    <text x="360" y="302">Patient records stay here</text>
+    <text x="592" y="302">Patient records stay here</text>
+    <text x="128" y="328">Trains on its own data</text>
+    <text x="360" y="328">Trains on its own data</text>
+    <text x="592" y="328">Trains on its own data</text>
+  </g>
+  <text x="360" y="383" text-anchor="middle" font-size="14.5" fill="#526071">The number of practices shown is illustrative.</text>
+</svg>

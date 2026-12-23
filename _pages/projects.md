@@ -1,12 +1,12 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
-description: Research and consulting projects in machine learning for medicine, federated learning, and data science education.
+description: Research and consulting projects in federated learning for medicine, LLM agents, clinical data tools, and data science education.
 nav: true
-nav_order: 4
+nav_order: 3
 display_categories: [research, industry]
-horizontal: true
+horizontal: false
 ---
 
 <!-- pages/projects.md -->

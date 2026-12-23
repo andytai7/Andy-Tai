@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper *Utilizing Machine Learning for Early Intervention and Risk Management in the Opioid Overdose Crisis* was published in WIREs Computational Statistics. Separately, the HAVA maritime criminal detection project with Clause Technology and NCIS is underway.
+I started consulting for Clause Technology on [HAVA](/Andy-Tai/projects/2_project/), a system for detecting illegal fishing and other maritime crime, with Nautical Crime Investigation Services.

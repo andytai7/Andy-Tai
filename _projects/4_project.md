@@ -2,8 +2,9 @@
 layout: page
 title: GGenemy
 description: "R package for automated auditing of ggplot2 visualizations"
+img: assets/img/project_ggenemy.jpg
 redirect: https://cran.r-project.org/web/packages/GGenemy/index.html
-importance: 4
+importance: 6
 category: research
 ---
 

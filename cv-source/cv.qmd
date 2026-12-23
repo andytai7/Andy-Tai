@@ -21,44 +21,55 @@ format:
       text: |
         \usepackage{xcolor}
         \definecolor{accent}{HTML}{1F3A5F}
+        \definecolor{muted}{HTML}{666666}
+        \definecolor{rulegray}{HTML}{B8C4D4}
+        \usepackage{lastpage}
         \setlength{\parindent}{0pt}
         \setlength{\parskip}{2pt}
         \setlength{\emergencystretch}{3em}
+        \hyphenpenalty=1200
+        \exhyphenpenalty=1200
         \clubpenalty=10000
         \widowpenalty=10000
         \usepackage{needspace}
+        \usepackage{array}
         \usepackage{xurl}
         \usepackage{titlesec}
-        \titleformat{\section}{\color{accent}\large\bfseries\scshape}{}{0pt}{}[{\color{accent}\titlerule[0.6pt]}]
-        \titlespacing*{\section}{0pt}{11pt}{5pt}
+        \titleformat{\section}{\color{accent}\large\bfseries}{}{0pt}{}[{\vspace{1pt}\color{accent}\titlerule[0.65pt]}]
+        \titlespacing*{\section}{0pt}{10pt}{4.5pt}
+        \usepackage{etoolbox}
+        \pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
         \titleformat{\subsection}{\color{accent}\normalsize\bfseries}{}{0pt}{}
-        \titlespacing*{\subsection}{0pt}{6pt}{2pt}
+        \titlespacing*{\subsection}{0pt}{6pt}{2.5pt}
         \usepackage{enumitem}
-        \setlist[itemize]{leftmargin=1.1em,itemsep=1pt,parsep=0pt,topsep=1pt}
+        \setlist[itemize]{leftmargin=1.15em,itemsep=1.5pt,parsep=0pt,topsep=1.5pt}
         \setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,parsep=0pt,topsep=2pt}
-        \newenvironment{cvlist}{\begin{list}{}{\setlength{\leftmargin}{0.19\textwidth}\setlength{\labelwidth}{0.18\textwidth}\setlength{\labelsep}{0.01\textwidth}\setlength{\itemsep}{3pt}\setlength{\parsep}{1pt}\setlength{\topsep}{2pt}}}{\end{list}}
+        \newenvironment{cvlist}{\begin{list}{}{\setlength{\leftmargin}{0.19\textwidth}\setlength{\labelwidth}{0.175\textwidth}\setlength{\labelsep}{0.015\textwidth}\setlength{\itemsep}{2.5pt}\setlength{\parsep}{1pt}\setlength{\topsep}{2pt}}}{\end{list}}
         \newcommand{\entry}[1]{\item[{\makebox[\labelwidth][l]{\color{accent}\small #1}}]}
+        \newcommand{\sep}{\,{\color{rulegray}|}\,}
         \usepackage{fancyhdr}
         \pagestyle{fancy}
         \fancyhf{}
         \renewcommand{\headrulewidth}{0pt}
-        \fancyfoot[L]{\footnotesize\color{gray}Man Yeung (Andy) Tai \textbar{} Curriculum Vitae}
-        \fancyfoot[R]{\footnotesize\color{gray}Page \thepage}
-        \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\footnotesize\color{gray}Man Yeung (Andy) Tai \textbar{} Curriculum Vitae}\fancyfoot[R]{\footnotesize\color{gray}Page \thepage}}
+        \fancyfoot[L]{\footnotesize\color{muted}Man Yeung (Andy) Tai \sep Curriculum Vitae}
+        \fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of \pageref{LastPage}}
+        \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\footnotesize\color{muted}Man Yeung (Andy) Tai \sep Curriculum Vitae}\fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of \pageref{LastPage}}}
 ---
 
 ```{=latex}
 \thispagestyle{plain}
-{\Huge\bfseries\color{accent} Man Yeung (Andy) Tai, PhD}\hfill{\small\color{gray}Curriculum Vitae \textbullet{} October 2026}\\[4pt]
-{\large Postdoctoral Researcher \textbullet{} IKIM, University Hospital Essen, Germany}\\[4pt]
-\href{mailto:andymytai@gmail.com}{andymytai@gmail.com} \textbar{}
-\href{mailto:man.tai@uk-essen.de}{man.tai@uk-essen.de} \textbar{}
-+49 151 28879306 \textbar{}
+{\Huge\bfseries\color{accent} Man Yeung (Andy) Tai, PhD}\hfill{\small\color{muted}Curriculum Vitae \textbullet{} December 2026}\\[4pt]
+{\large Postdoctoral Researcher \textbullet{} IKIM, University Hospital Essen, Germany}\\[5pt]
+{\small
+\href{mailto:andymytai@gmail.com}{andymytai@gmail.com} \sep
+\href{mailto:man.tai@uk-essen.de}{man.tai@uk-essen.de} \sep
 \href{https://andytai7.github.io/Andy-Tai/}{andytai7.github.io/Andy-Tai}\\
-\href{https://orcid.org/0000-0001-5262-8615}{ORCID 0000-0001-5262-8615} \textbar{}
-\href{https://scholar.google.com/citations?user=Cs0lX0sAAAAJ}{Google Scholar} \textbar{}
-\href{https://github.com/andytai7}{github.com/andytai7} \textbar{}
+\href{https://orcid.org/0000-0001-5262-8615}{ORCID 0000-0001-5262-8615} \sep
+\href{https://scholar.google.com/citations?user=Cs0lX0sAAAAJ}{Google Scholar} \sep
+\href{https://github.com/andytai7}{github.com/andytai7} \sep
 \href{https://www.linkedin.com/in/andy-man-yeung-tai-783160122}{LinkedIn}
+}
+\vspace{2pt}
 ```
 
 # Personal Information
@@ -67,15 +78,11 @@ format:
 \begin{cvlist}
 ```
 
-\entry{Address} Wieselweg 27, 50859 Köln, Germany
+\entry{Location} Köln, Germany
 
 \entry{Workplace} Institute for Artificial Intelligence in Medicine (IKIM), University Hospital Essen, Girardetstr. 2, 45131 Essen, Germany
 
 \entry{Nationality} Canadian
-
-\entry{Born} 25 October 1994, Vancouver, Canada
-
-\entry{Phone} +49 151 28879306 (Germany); +1 (604) 319-3226 (Canada)
 
 \entry{Languages} English (native), Cantonese (fluent), Mandarin (conversational), German (beginner)
 
@@ -85,15 +92,15 @@ format:
 
 # Research Interests
 
-My research develops federated and privacy-preserving machine learning for trustworthy AI in medicine: methods that let clinical models learn from distributed hospital data without centralizing patient records, with explicit accounting of communication cost, privacy, and reliability. It builds on a PhD in neuroscience in which I applied machine learning to addiction psychiatry, including overdose risk prediction and clinical decision support.
+My research develops federated and privacy-preserving machine learning for trustworthy AI in medicine: methods that let clinical models learn from distributed hospital and primary-care data without centralizing patient records, with explicit accounting of privacy, calibration, and reliability. It builds on a PhD in neuroscience in which I applied machine learning to addiction psychiatry, including overdose risk prediction and clinical decision support.
 
 ```{=latex}
 \begin{cvlist}
 ```
 
-\entry{Methods} Federated and continual learning; privacy-preserving and communication-efficient distributed training; deep learning; clinical prediction and risk modelling; natural language processing and large language model tooling; statistical modelling and meta-analysis
+\entry{Methods} Federated and continual learning; privacy-preserving distributed training (DP-SGD, SecAgg+); federating agent processes in the semantic space; medical imaging data pipelines; clinical prediction and risk modelling; natural language processing and Model Context Protocol (MCP) tooling; statistical modelling and meta-analysis
 
-\entry{Applications} Federated learning for medical data; addiction psychiatry and the overdose crisis; digital and youth mental health; clinical decision support; maritime surveillance; data science education and AI literacy
+\entry{Applications} Federated learning for primary care; medical visual question answering; addiction psychiatry and the overdose crisis; digital and youth mental health; clinical decision support; maritime surveillance; data science education and AI literacy
 
 ```{=latex}
 \end{cvlist}
@@ -106,7 +113,7 @@ My research develops federated and privacy-preserving machine learning for trust
 ```
 
 \entry{Jul 2026 -- Present} **Postdoctoral Researcher**, Institute for Artificial Intelligence in Medicine (IKIM), University Hospital Essen, Germany\
-Jointly supervised by Prof. Jens Kleesiek (IKIM) and Prof. Michael Kamp (Kamp Lab, Lamarr Institute, TU Dortmund). Federated learning for medical data in the FLIP-IT project (NEXT.IN.NRW-funded), with Dr. Moon Kim. See Current Research Projects.
+Jointly supervised by Prof. Jens Kleesiek (IKIM) and Prof. Michael Kamp (Kamp Lab, Lamarr Institute / TU Dortmund University). Lead developer of the Flower application for FLIP-IT (NEXT.IN.NRW-funded, with Dr. Moon Kim), lead of the Ring of FHIR prototype, and co-developer of course materials for *Data Science and Python* at TU Dortmund. See Current Research Projects and Teaching.
 
 \entry{Jul 2024 -- Jun 2026} **Postdoctoral Teaching and Learning Fellow**, Master of Data Science (MDS) and Department of Statistics, University of British Columbia\
 Two-year appointment. Primary instructor for 10 data science, statistics, and science courses reaching more than 550 graduate and undergraduate students; capstone supervision; curriculum development; educational research. See Teaching.
@@ -135,6 +142,10 @@ Minors: Environmental Science; Religion.
 \end{cvlist}
 ```
 
+```{=latex}
+\Needspace{6\baselineskip}
+```
+
 # Current Research Projects
 
 ```{=latex}
@@ -142,13 +153,16 @@ Minors: Environmental Science; Religion.
 ```
 
 \entry{Ongoing} **FLIP-IT: federated learning for medical data** (IKIM; NEXT.IN.NRW-funded)\
-Federated Learning in Practice Networks, co-funded by the European Union and North Rhine-Westphalia, builds infrastructure for decentralized training of medical AI across general practices in NRW (consortium: IKIM, docport, Flower Labs, KVWL, KVNO; project lead: Dr. Nicolas Conze). I build federated chronic kidney disease risk prediction (P(CKD stage $\geq$ 3)) on the Flower framework, with a privacy design of patient-level DP-SGD and SecAgg+ secure aggregation, FedAvg, an RDP privacy accountant with one global ($\varepsilon$, $\delta$) target and per-practice noise calibration, per-round monitoring of global and worst-practice AUROC and sensitivity, and a governance gate with membership-inference leakage audit and clinical and legal review before on-site deployment. With Prof. Jens Kleesiek, Prof. Michael Kamp, and Dr. Moon Kim. [flipit-research.network](https://www.flipit-research.network/)
+Federated Learning in Practice Networks, co-funded by the European Union and North Rhine-Westphalia, builds infrastructure for training medical AI across general practices in NRW (consortium: IKIM, docport, Flower Labs, KVWL, KVNO; project lead: Dr. Nicolas Conze). I develop the Flower application for federated training of chronic kidney disease risk models, in which each practice keeps its own patient records. It covers logistic regression (federated averaging followed by federated Newton steps), random forests, and gradient-boosted trees; comparison of models on the same held-out patients; reporting of the average and the worst-performing practice; and optional patient-level differential privacy (DP-SGD) and secure aggregation (SecAgg+). The data pipeline and practice infrastructure are led by docport. With Prof. Jens Kleesiek, Prof. Michael Kamp, and Dr. Moon Kim. I am open to collaborations on testing federated learning algorithms in the live healthcare clinics of FLIP-IT. [flipit-research.network](https://www.flipit-research.network/)
 
-\entry{Ongoing} **Brain-inspired federated continual learning for healthcare AI**\
-Privacy-preserving federated continual learning algorithms (federated synaptic consolidation, federated hippocampal replay, predictive-coding federated learning) that let clinical models learn continuously from distributed hospital data without catastrophic forgetting; open-source benchmark toolkit.
+\entry{Ongoing} **Federating agent processes in the semantic space** (Lamarr Institute / IKIM)\
+With Prof. Michael Kamp. Includes work on continual learning.
 
-\entry{In progress} **Activation and rank-code communication protocols for federated learning**\
-Federated protocols in which clients communicate activation or rank codes (which units fire, and in what order) instead of model parameters, with pre-registered control arms and explicit communication-bitrate accounting.
+\entry{Ongoing} **Ring of FHIR** (IKIM)\
+Lead and co-developer of a prototype read-only Model Context Protocol (MCP) server that lets an agent run aggregate-only cohort queries on FHIR data, with small-group suppression. Demonstrated on synthetic data.
+
+\entry{Ongoing} **Medical VQA data pipelines** (IKIM)\
+Lead of the plan to turn the group's medical visual question answering data pipelines into containerized, reproducible workflows, with run records for each dataset and a documented physician-review step. Local prototypes exist; the plan is under group review. I also develop question generators for the group's vision-language model pipeline.
 
 ```{=latex}
 \end{cvlist}
@@ -156,40 +170,45 @@ Federated protocols in which clients communicate activation or rank codes (which
 
 # Publications
 
-13 peer-reviewed journal articles (6 as first author, 1 as corresponding author); 412 citations (Google Scholar, October 2026). **Bold** marks my name; \* marks corresponding author.
+13 peer-reviewed journal articles (6 as first author); 412 citations (Google Scholar, October 2026). **Bold** marks my name; \* marks corresponding author.
 
 ## Peer-Reviewed Journal Articles
 
-1. Sanghera, A., Singh, P., Chu, E., Leem, S., Li, R., Ghattan, S., **Tai, A.M.Y.**\* (2026). Semi-supervised vessel trajectory analysis for unregulated fishing activity detection. *Engineering Applications of Artificial Intelligence*, 169, 113933. <https://doi.org/10.1016/j.engappai.2026.113933>. Corrigendum: 172, 114387. <https://doi.org/10.1016/j.engappai.2026.114387>.
-1. **Tai, A.M.Y.**, Hickie, I., Capon, W., Prodan, A., Sanghera, A., Krausz, M., Iorfino, F. (2026). Rethinking AI in youth mental health: promise, perils, and ethical integration. *International Journal of Mental Health Systems*, 20(1). <https://doi.org/10.1186/s13033-026-00714-z>.
+1. Sanghera, A., Singh, P., Chu, E., Leem, S., Li, R., Ghattan, S., **Tai, A.M.Y.**\* (2026). Semi-supervised vessel trajectory analysis for unregulated fishing activity detection. *Engineering Applications of Artificial Intelligence*, 169, 113933. <https://doi.org/10.1016/j.engappai.2026.113933>.
+1. **Tai, A.M.Y.**\*, Hickie, I., Capon, W., Prodan, A., Sanghera, A., Krausz, M., Iorfino, F. (2026). Rethinking AI in youth mental health: promise, perils, and ethical integration. *International Journal of Mental Health Systems*, 20(1), 19. <https://doi.org/10.1186/s13033-026-00714-z>.
 1. **Tai, A.M.Y.**, Kazemi, A., Kim, J.J., Schmeckenbecher, J., Kitchin, V., Suen, J., Moro, R., Krausz, R.M. (2025). Utilizing machine learning for early intervention and risk management in the opioid overdose crisis. *WIREs Computational Statistics*, 17(1), e70008. <https://doi.org/10.1002/wics.70008>.
-1. **Tai, A.M.Y.**, Kim, J.J., Schmeckenbecher, J., Kitchin, V., Wang, J., Kazemi, A., Krausz, R.M. (2024). Clinical decision support systems in addiction and concurrent disorders: A systematic review and meta-analysis. *Journal of Evaluation in Clinical Practice*, 30(8), 1664--1683. <https://doi.org/10.1111/jep.14069>.
-1. Kazemi, A., Boyd, M., Choi, F., **Tai, A.M.Y.**, Tsang, V.W.L., To, T., Kim, J., Jang, K., Schmeckenbecher, J., Krausz, R.M. (2024). Architecture and development framework for a web-based risk assessment and management platform developed on WordPress to address opioid overdose. *JMIR Formative Research*, 8, e49759. <https://doi.org/10.2196/49759>.
-1. Krausz, R.M., Westenberg, J.N., **Tai, A.M.Y.**, Fadakar, H., Seethapathy, V., Buxton, J., Hayashi, K., Milloy, M.J. (2024). A call for an evidence-based strategy against the overdose crisis. *The Canadian Journal of Psychiatry*, 69(1), 5--9. <https://doi.org/10.1177/07067437231188202>.
+1. **Tai, A.M.Y.**, Kim, J.J., Schmeckenbecher, J., Kitchin, V., Wang, J., Kazemi, A., Masoudi, R., Fadakar, H., Iorfino, F., Krausz, R.M. (2024). Clinical decision support systems in addiction and concurrent disorders: A systematic review and meta-analysis. *Journal of Evaluation in Clinical Practice*, 30(8), 1664--1683. <https://doi.org/10.1111/jep.14069>.
+1. Kazemi, A., Boyd, M., Choi, F., **Tai, A.M.Y.**, Tsang, V.W.L., To, T., Kim, J., Jang, K., Shams, F., Schreiter, S., Cabanis, M., Krausz, R.M. (2024). Architecture and development framework for a web-based risk assessment and management platform developed on WordPress to address opioid overdose. *JMIR Formative Research*, 8, e49759. <https://doi.org/10.2196/49759>.
+1. Krausz, R.M., Westenberg, J.N., **Tai, A.M.Y.**, Fadakar, H., Seethapathy, V., Mathew, N., Azar, P., Phillips, A., Schütz, C.G., Choi, F., Vogel, M., Cabanis, M., Meyer, M., Jang, K., Ignaszewski, M. (2024). A call for an evidence-based strategy against the overdose crisis. *The Canadian Journal of Psychiatry*, 69(1), 5--9. <https://doi.org/10.1177/07067437231188202>.
 1. **Tai, A.M.Y.**, Meyer, M., Varidel, M., Prodan, A., Vogel, M., Iorfino, F., Krausz, R.M. (2023). Exploring the potential and limitations of ChatGPT for academic peer-reviewed writing: Addressing linguistic injustice and ethical concerns. *Journal of Academic Language and Learning*, 17(1), T16--T30.
-1. Shams, F., **Tai, A.M.Y.**, Kim, J., Boyd, M., Meyer, M., Kazemi, A., Krausz, R.M. (2023). Adherence to e-health interventions for substance use and the factors influencing it: Systematic review, meta-analysis, and meta-regression. *Digital Health*, 9, 20552076231203876. <https://doi.org/10.1177/20552076231203876>.
+1. Shams, F., **Tai, A.M.Y.**\*, Kim, J., Boyd, M., Meyer, M., Kazemi, A., Krausz, R.M. (2023). Adherence to e-health interventions for substance use and the factors influencing it: Systematic review, meta-analysis, and meta-regression. *Digital Health*, 9, 20552076231203876. <https://doi.org/10.1177/20552076231203876>.
 1. Sudan, H.K., **Tai, A.M.Y.**, Kim, J., Krausz, R.M. (2023). Decrypting the cryptomarkets: Trends over a decade of the Dark Web drug trade. *Drug Science, Policy and Law*, 9, 20503245231215668. <https://doi.org/10.1177/20503245231215668>.
 1. **Tai, A.M.Y.**, Suen, J., Kamel, M.M., Schomerus, G., Maremmani, A.G.I., Krausz, R.M. (2023). Medical students' views on psychiatry in Germany and Italy: Survey. *International Journal of Mental Health Promotion*, 25(9), 985--993. <https://doi.org/10.32604/ijmhp.2023.030087>.
-1. Mamdouh, M., **Tai, A.M.Y.**, Westenberg, J.N., Shams, F., Jang, K., Badawy, A., Krausz, R.M. (2022). Egyptian students open to digital mental health care: Cross-sectional survey. *JMIR Formative Research*, 6(3), e31727. <https://doi.org/10.2196/31727>.
-1. Westenberg, J.N., **Tai, A.M.Y.**, Elsner, J., Kamel, M.M., Wong, J.S.H., Azar, P., Vo, D.X., Krausz, R.M. (2022). Treatment approaches and outcome trajectories for youth with high-risk opioid use: A narrative review. *Early Intervention in Psychiatry*, 16(3), 207--220. <https://doi.org/10.1111/eip.13155>.
+1. Mamdouh, M., **Tai, A.M.Y.**\*, Westenberg, J.N., Shams, F., Jang, K., Badawy, A., Elsawi, H., Krausz, R.M. (2022). Egyptian students open to digital mental health care: Cross-sectional survey. *JMIR Formative Research*, 6(3), e31727. <https://doi.org/10.2196/31727>.
+1. Westenberg, J.N., **Tai, A.M.Y.**, Elsner, J., Kamel, M.M., Wong, J.S.H., Azar, P., Vo, D.X., Moore, E., Mathew, N., Seethapathy, V., Choi, F., Vogel, M., Krausz, R.M. (2022). Treatment approaches and outcome trajectories for youth with high-risk opioid use: A narrative review. *Early Intervention in Psychiatry*, 16(3), 207--220. <https://doi.org/10.1111/eip.13155>.
 1. **Tai, A.M.Y.**, Albuquerque, A., Carmona, N.E., Subramanieapillai, M., Cha, D.S., Sheko, M., Lee, Y., Mansur, R., McIntyre, R.S. (2019). Machine learning and big data: Implications for disease modeling and therapeutic discovery in psychiatry. *Artificial Intelligence in Medicine*, 99, 101704. <https://doi.org/10.1016/j.artmed.2019.101704>.
 
 ## Conference and Workshop Papers
 
-14. **Tai, A.M.Y.**, Kallenberg, N., Kleesiek, J., Kamp, M. (2026). Measuring Severity. *AXIOM 2026: Foundations of Efficient Deep Learning* (NeurIPS 2026 workshop), Grand Challenges track (1 page). Accepted. [openreview.net/forum?id=AFWMSe0WOT](https://openreview.net/forum?id=AFWMSe0WOT).
+14. **Tai, A.M.Y.**, Kallenberg, N., Kleesiek, J., Kamp, M. (2026). Measuring Severity. *AXIOM 2026: Foundations of Efficient Deep Learning* (NeurIPS 2026 workshop), Grand Challenges track (1 page, non-archival). Presented December 13, 2026, Paris. [openreview.net/forum?id=AFWMSe0WOT](https://openreview.net/forum?id=AFWMSe0WOT).
 
-## Under Review
+## Under Review and Invited Chapters
 
 15. **Tai, A.M.Y.**, Kazemi, A., Krausz, R.M. A machine learning approach: A classification model for overdose. *BMC Public Health*, revised manuscript under review. Preprint: *Research Square* (2025), <https://doi.org/10.21203/rs.3.rs-7380471/v1>.
 1. Sanghera, A., Diwan, A., Daswani, R., **Tai, A.M.Y.**, Krausz, R.M. Role of artificial intelligence in mental health. Book chapter in *Innovations in Global Mental Health* (Springer), under review.
+1. **Tai, A.M.Y.** Artificial intelligence in mental health. Invited sole-author chapter in Z. Yan & X. Fu (Eds.), *Cambridge Handbook of Psychology and Artificial Intelligence* (Cambridge University Press), in preparation (outline accepted).
 
 ## Other Preprints
 
-17. **Tai, A.M.Y.**, Suen, J., Chopra, G., Westenberg, J.N., Elsner, J., Cabanis, M., Kamel, M.M., Schomerus, G., Bluhm, M., Maremmani, A.G.I., Moghadam, A., Meyer, M., Choi, F., et al. (2022). Personal and educational experiences of medical students on attitudes towards psychiatry. *Research Square*. <https://doi.org/10.21203/rs.3.rs-2299344/v1>.
+18. **Tai, A.M.Y.**, Suen, J., Chopra, G., Westenberg, J.N., Elsner, J., Cabanis, M., Kamel, M.M., Schomerus, G., Bluhm, M., Maremmani, A.G.I., Moghadam, A., Meyer, M., Choi, F., Krausz, R.M. (2022). Personal and educational experiences of medical students on attitudes towards psychiatry. *Research Square*. <https://doi.org/10.21203/rs.3.rs-2299344/v1>.
 
 ## Dissertation
 
-18. **Tai, A.M.Y.** (2024). *Machine Learning Applications in Addiction Risk Prediction*. PhD dissertation, Neuroscience, University of British Columbia. [hdl.handle.net/2429/87759](http://hdl.handle.net/2429/87759).
+19. **Tai, A.M.Y.** (2024). *Machine Learning Applications in Addiction Risk Prediction*. PhD dissertation, Neuroscience, University of British Columbia. [hdl.handle.net/2429/87759](http://hdl.handle.net/2429/87759).
+
+```{=latex}
+\Needspace{6\baselineskip}
+```
 
 # Software
 
@@ -198,6 +217,10 @@ Federated protocols in which clients communicate activation or rank codes (which
 ```
 
 \entry{R package} **GGenemy** ([CRAN](https://cran.r-project.org/web/packages/GGenemy/index.html)). Automated auditing of ggplot2 visualizations for accessibility, readability, and misleading practices: colour vision deficiency simulation, WCAG 2.1 contrast ratios, detection of truncated axes, small text, missing labels, inadequate point sizes, and colour-only encoding, with automated fix suggestions.
+
+\entry{Clinical FL app} **FLIP-IT Flower application** (IKIM / docport). Lead developer. Federated training, evaluation, comparison, and scoring of chronic kidney disease risk models across general practices, with optional SecAgg+ and patient-level DP-SGD.
+
+\entry{MCP server} **fhir-cohort-mcp (Ring of FHIR)** (IKIM; co-developed). Prototype read-only Model Context Protocol server with 22 tools for building cohorts and running aggregate queries on FHIR data.
 
 \entry{Web app} **Overdose risk classifier** ([andytai7-odclassifiers.hf.space](https://andytai7-odclassifiers.hf.space)). Public deployment of the RAMP overdose risk models; code at [github.com/andytai7/ml-overdose-risk-assessment](https://github.com/andytai7/ml-overdose-risk-assessment).
 
@@ -214,7 +237,7 @@ Federated protocols in which clients communicate activation or rank codes (which
 ```
 
 \entry{2019 -- 2024} **Co-Investigator**, Risk Assessment and Management Platform (RAMP): An online overdose risk score with tailored feedback. Health Canada, Substance Use and Addictions Program. CAD 1,407,790.\
-Built the overdose risk prediction models on the BC Provincial Overdose Cohort (2015--2019; N = 36,679): random forest, XGBoost, and support vector machine classifiers on 48 clinical features, with multi-source record linkage, missing-data handling, and severe class imbalance; 91.1% AUROC for general overdose prediction. Identified opioid agonist therapy as consistently protective and polysubstance use, co-occurring depression, and cardiovascular conditions as risk factors. The classifier is deployed as a public web application ([andytai7-odclassifiers.hf.space](https://andytai7-odclassifiers.hf.space)).
+Built the overdose risk prediction models on the BC Provincial Overdose Cohort (2015--2019; 36,679 overdose cases and population controls): random forest, XGBoost, and support vector machine classifiers, with multi-source record linkage, missing-data handling, and severe class imbalance; 91.1% AUROC for general overdose prediction. Opioid agonist therapy was consistently associated with lower overdose mortality; polysubstance use, co-occurring depression, and cardiovascular conditions were associated with higher risk. The classifier is deployed as a public web application ([andytai7-odclassifiers.hf.space](https://andytai7-odclassifiers.hf.space)).
 
 ```{=latex}
 \end{cvlist}
@@ -243,7 +266,7 @@ Built the overdose risk prediction models on the BC Provincial Overdose Cohort (
 ```
 
 ```{=latex}
-\needspace{14\baselineskip}
+\Needspace{8\baselineskip}
 ```
 
 # Teaching
@@ -253,18 +276,21 @@ Built the overdose risk prediction models on the BC Provincial Overdose Cohort (
 Ten graduate (MDS) and undergraduate courses across data science, statistics, and science communication, reaching more than 550 students.
 
 ```{=latex}
-\begin{tabular}{@{}p{0.09\textwidth}p{0.37\textwidth}p{0.09\textwidth}p{0.36\textwidth}@{}}
-\textcolor{accent}{\small DSCI 100} & Statistics and Data Science & \textcolor{accent}{\small DSCI 551} & Descriptive Statistics and Probability for Data Science \\
-\textcolor{accent}{\small DSCI 513} & Databases and SQL for Data Science & \textcolor{accent}{\small DSCI 591} & Capstone Project \\
-\textcolor{accent}{\small DSCI 521} & Data Science: Tooling & \textcolor{accent}{\small STAT 302} & Introduction to Probability \\
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\textcolor{accent}{\small DSCI 100} & Introduction to Data Science & \textcolor{accent}{\small DSCI 551} & Descriptive Statistics and Probability for Data Science \\
+\textcolor{accent}{\small DSCI 513} & Databases and Data Retrieval & \textcolor{accent}{\small DSCI 591} & Capstone Project \\
+\textcolor{accent}{\small DSCI 521} & Computing Platforms for Data Science & \textcolor{accent}{\small STAT 302} & Introduction to Probability \\
 \textcolor{accent}{\small DSCI 531} & Data Visualization I & \textcolor{accent}{\small SCIE 113} & Science Communication (first-year seminar) \\
 \textcolor{accent}{\small DSCI 542} & Communication and Argumentation & \textcolor{accent}{\small SCIE 300} & Science Communication (third-year) \\
 \end{tabular}
+\renewcommand{\arraystretch}{1.0}
 ```
 
 ## Curriculum Development and Educational Scholarship
 
-- **The Regression Cookbook: Machine Learning and Stats Flavours.** Co-author and curriculum developer of this open textbook funded by the UBC OER Fund. Each method (OLS and GLMs; ridge, lasso, and elastic net; trees and ensembles; structured-data regression) is presented once in both machine learning and statistics idioms, with side-by-side Python and R code, assumptions, diagnostics, and a shared cross-disciplinary glossary. Used in DSCI 551, DSCI 100, and STAT 302. [alexrod61.github.io/regression-cookbook](https://alexrod61.github.io/regression-cookbook/)
+- **Data Science and Python (*Datenpraktikum*), TU Dortmund University (Winter 2026 -- 2027).** Co-developer of course materials with Frederic Jonske, for students of the BSc in Computer Science and the MSc in Medical Physics. My contributions include lecture slides and the midterm examination.
+- **The Regression Cookbook: Machine Learning and Stats Flavours.** Co-author and curriculum developer of this open textbook (in development; funded by the UBC OER Fund; with G. Alexi Rodríguez-Arelis, Ben Chen, and Payman Nickchi). Planned to cover thirteen regression models, from ordinary least squares to ordinal logistic regression. The drafted chapters present each model in both machine learning and statistics idioms, with side-by-side Python and R code and a shared glossary. Used in DSCI 551, DSCI 100, and STAT 302. [alexrod61.github.io/regression-cookbook](https://alexrod61.github.io/regression-cookbook/)
 - **AI literacy in higher education (TLEF-funded).** Built the statistical analysis framework using cumulative link mixed models and Stuart-Maxwell tests of marginal homogeneity.
 - **Responsible generative AI in data science education.** Designed a GenAI policy lab, collaborative brainstorming activities, critical visualization assessment, and AI-resilient assessment for DSCI 531.
 - **Course infrastructure.** PrairieLearn assessment and rubric design across MDS courses; Quarto-based course websites; lecture materials on data visualization (Altair, ggplot2), simulation, and AI literacy.
@@ -316,6 +342,8 @@ Capstone presentation evaluator (not supervisor) for projects with Clarius Mobil
 ```{=latex}
 \begin{cvlist}
 ```
+
+\entry{Dec 2026} **AXIOM Workshop, NeurIPS 2026**, Paris. Presenter: *Measuring Severity* (Grand Challenges track).
 
 \entry{Jun 2023} **1st Canadian Academy of Addiction Psychiatry Conference**, UBC/BCMHSUS/PHSA. Event coordinator.
 
@@ -378,7 +406,7 @@ Research blog at [andytai7.github.io/Andy-Tai/blog](https://andytai7.github.io/A
 ```
 
 ```{=latex}
-\needspace{18\baselineskip}
+\Needspace{8\baselineskip}
 ```
 
 # Peer Review
@@ -426,7 +454,7 @@ Research blog at [andytai7.github.io/Andy-Tai/blog](https://andytai7.github.io/A
 ```
 
 ```{=latex}
-\needspace{8\baselineskip}
+\Needspace{8\baselineskip}
 ```
 
 # Industry and Consulting Experience
@@ -475,6 +503,8 @@ Data mining and research on biotechnology pipelines.
 \begin{cvlist}
 ```
 
+\entry{Dec 2026} **NeurIPS 2026**, Paris (attendee and workshop presenter)
+
 \entry{Jul 2025} **ICML 2025**, Vancouver (attendee)
 
 \entry{Sep 2024 -- Apr 2025} **Teaching Development Program for New Faculty**, UBC (40--55 hours): reflective practice, learner-centred strategies, Indigenous engagement, inclusive pedagogy
@@ -495,17 +525,17 @@ Data mining and research on biotechnology pipelines.
 
 \entry{Programming} Python, R, SQL, JavaScript, React (basic)
 
-\entry{Machine learning} PyTorch, TensorFlow, scikit-learn, BERT/transformers, NLP
+\entry{Machine learning} PyTorch, XGBoost, TensorFlow, scikit-learn, BERT/transformers, NLP, VLMs
 
-\entry{Federated learning} Flower framework; federated pipeline design; communication-efficient distributed training
+\entry{Federated learning} Flower; SecAgg+; patient-level DP-SGD; federated Newton and shared-tree protocols; privacy-preserving distributed training
 
-\entry{LLM tooling} LiteLLM gateway configuration for agentic coding tools; LLM-assisted data pipelines
+\entry{LLM and agents} Model Context Protocol (MCP) servers; vLLM; LiteLLM gateway configuration; LLM-assisted data pipelines
 
-\entry{Data and DevOps} PostgreSQL, MongoDB, Docker, AWS (basics), Git
+\entry{Clinical and MLOps} HL7 FHIR (HAPI, FHIR on PostgreSQL); Kubeflow; PostgreSQL, MongoDB, Docker, uv, AWS/S3, Git
 
-\entry{Statistics} Cumulative link mixed models, Stuart-Maxwell tests, meta-analysis (Covidence), SPSS, SAS (basics)
+\entry{Statistics} Cumulative link mixed models, Stuart-Maxwell tests, DeLong tests, meta-analysis (Covidence), SPSS, SAS (basics)
 
-\entry{Teaching tools} PrairieLearn, Quarto, JupyterLab, RStudio, Altair, ggplot2
+\entry{Teaching tools} PrairieLearn, Quarto, LaTeX, JupyterLab, RStudio, Altair, ggplot2
 
 ```{=latex}
 \end{cvlist}
@@ -535,6 +565,8 @@ Data mining and research on biotechnology pipelines.
 
 # References
 
+Contact details are available on request.
+
 ```{=latex}
 \begin{cvlist}
 ```
@@ -543,11 +575,11 @@ Data mining and research on biotechnology pipelines.
 
 \entry{Postdoc (joint)} **Prof. Michael Kamp**, Lamarr Institute for Machine Learning and Artificial Intelligence, TU Dortmund, Germany.
 
-\entry{PhD supervisor} **Dr. Reinhard Michael Krausz**, UBC-Providence Leadership Chair for Addiction Research; Professor of Psychiatry; Director, Addiction Psychiatry, UBC. +1 (604) 649-9336; [mkrausz@mail.ubc.ca](mailto:mkrausz@mail.ubc.ca)
+\entry{PhD supervisor} **Dr. Reinhard Michael Krausz**, UBC-Providence Leadership Chair for Addiction Research; Professor of Psychiatry; Director, Addiction Psychiatry, UBC.
 
-\entry{PhD committee} **Dr. Raymond Ng**, Professor, Department of Computer Science, UBC. +1 (604) 822-2394; [rng@cs.ubc.ca](mailto:rng@cs.ubc.ca)
+\entry{PhD committee} **Dr. Raymond Ng**, Professor, Department of Computer Science, UBC.
 
-\entry{MDS colleague} **Dr. Varada Kolhatkar**, Associate Professor of Teaching, Computer Science; Co-Director, Master of Data Science (Vancouver), UBC. [kvarada@cs.ubc.ca](mailto:kvarada@cs.ubc.ca)
+\entry{MDS colleague} **Dr. Varada Kolhatkar**, Associate Professor of Teaching, Computer Science; Co-Director, Master of Data Science (Vancouver), UBC.
 
 ```{=latex}
 \end{cvlist}

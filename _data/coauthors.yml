@@ -1,7 +1,21 @@
-# Coauthor metadata (optional).
-# Map a lowercase surname to name variants and a homepage URL; see
-# https://github.com/alshedivat/al-folio/wiki/Citations#co-author-information
-# Example:
-# "krausz":
-#   - firstname: ["Reinhard Michael", "R. M.", "R.M."]
-#     url: https://psychiatry.ubc.ca/person/reinhard-krausz/
+# Coauthor homepage links rendered automatically in bibliography entries.
+
+"kamp":
+  - firstname: ["Michael", "M."]
+    url: https://mlai-cs.relaunch.tu-dortmund.de/people/michael-kamp/
+
+"kleesiek":
+  - firstname: ["Jens", "J."]
+    url: https://mml.ikim.nrw/authors/jens-kleesiek/
+
+"krausz":
+  - firstname: ["Reinhard Michael", "R. M.", "R.M.", "Michael", "M."]
+    url: https://psychiatry.ubc.ca/person/reinhard-krausz/
+
+"hickie":
+  - firstname: ["Ian", "I."]
+    url: https://www.sydney.edu.au/medicine-health/about/our-people/academic-staff/ian-hickie.html
+
+"iorfino":
+  - firstname: ["Frank", "F."]
+    url: https://www.sydney.edu.au/medicine-health/about/our-people/academic-staff/frank-iorfino.html
