@@ -797,10 +797,371 @@ a {
 
 /* --- Project and post figures --- */
 
-.flipit-diagram {
+.post > article > h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.2rem;
+}
+
+/* FLIP-IT diagrams: built from page elements, so they follow the theme and reflow on phones */
+.fl-map {
+  margin: 1.25rem 0 2rem;
+}
+
+.fl-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(130px, 0.7fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.fl-site,
+.fl-server {
+  border-radius: 12px;
+  padding: 1rem;
+  background: var(--global-card-bg-color);
+}
+
+.fl-site {
+  border: 2px solid var(--fl-site);
+  box-shadow:
+    6px 6px 0 -1px var(--global-bg-color),
+    6px 6px 0 1px var(--fl-site-soft),
+    12px 12px 0 -1px var(--global-bg-color),
+    12px 12px 0 1px var(--fl-site-soft);
+}
+
+.fl-server {
+  border: 2px solid var(--global-theme-color);
+}
+
+.fl-map,
+.fl-run {
+  --fl-site: #1e7a72;
+  --fl-site-soft: rgba(30, 122, 114, 0.35);
+  --fl-site-bg: rgba(30, 122, 114, 0.08);
+}
+
+html[data-theme="dark"] .fl-map,
+html[data-theme="dark"] .fl-run {
+  --fl-site: #5cc4b8;
+  --fl-site-soft: rgba(92, 196, 184, 0.35);
+  --fl-site-bg: rgba(92, 196, 184, 0.1);
+}
+
+.fl-zone,
+.fl-lane span,
+.fl-cross span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fl-zone {
+  margin: 0 0 0.75rem;
+  color: var(--fl-site);
+}
+
+.fl-server .fl-zone {
+  color: var(--global-theme-color);
+}
+
+.fl-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fl-node {
+  position: relative;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border-color);
+  line-height: 1.4;
+}
+
+.fl-node strong {
   display: block;
-  height: auto;
-  margin: 1.5rem auto;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.fl-node span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+}
+
+.fl-chain .fl-node + .fl-node {
+  margin-top: 1.35rem;
+}
+
+.fl-chain .fl-node + .fl-node::before {
+  content: "\2193";
+  position: absolute;
+  top: -1.45rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--fl-site);
+}
+
+.fl-node--app {
+  background: var(--fl-site-bg);
+  border-color: var(--fl-site);
+}
+
+.fl-node--server {
+  background: var(--global-code-bg-color);
+  border-color: var(--global-theme-color);
+}
+
+.fl-return,
+.fl-never {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--global-text-color-light);
+}
+
+.fl-return::before {
+  content: "\21BA\00A0";
+  color: var(--fl-site);
+}
+
+.fl-link {
+  margin: 0 0 1.25rem;
+  padding-left: 12px;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.fl-link:last-child {
+  margin-bottom: 0;
+}
+
+.fl-wire {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 14px);
+}
+
+.fl-wire::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  border: 5.5px solid transparent;
+}
+
+.fl-link--up {
+  color: var(--fl-site);
+}
+
+.fl-link--up .fl-wire::after {
+  right: -9px;
+  border-left-color: currentColor;
+}
+
+.fl-link--down {
+  color: var(--global-theme-color);
+}
+
+.fl-link--down .fl-wire::after {
+  left: -9px;
+  border-right-color: currentColor;
+}
+
+@keyframes fl-flow {
+  to {
+    background-position-x: 14px;
+  }
+}
+
+.fl-moving .fl-wire {
+  animation: fl-flow 0.7s linear infinite;
+}
+
+.fl-moving .fl-link--down .fl-wire {
+  animation-direction: reverse;
+}
+
+.fl-map .caption {
+  margin-top: 1.6rem;
+}
+
+.fl-btn,
+.fl-tab {
+  font-family: "Inter", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--card-border-color);
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  cursor: pointer;
+}
+
+.fl-btn[hidden],
+.fl-step[hidden] {
+  display: none;
+}
+
+.fl-btn {
+  display: block;
+  margin: 0.5rem auto 0;
+}
+
+.fl-btn:hover,
+.fl-tab:hover {
+  border-color: var(--global-theme-color);
+}
+
+.fl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.fl-tab[aria-pressed="true"] {
+  background: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+}
+
+.fl-run {
+  margin: 1rem 0 2rem;
+}
+
+.fl-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fl-step {
+  margin-bottom: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--card-border-color);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+  box-shadow: var(--card-shadow-sm);
+}
+
+.fl-run--tabs .fl-step {
+  min-height: 17.5rem;
+}
+
+.fl-step-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.12rem;
+}
+
+.fl-step-num {
+  color: var(--global-theme-color);
+}
+
+.fl-step-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.fl-step-body p {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.fl-lane span,
+.fl-cross span {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.fl-lane {
+  background: var(--global-code-bg-color);
+}
+
+.fl-lane span {
+  color: var(--global-theme-color);
+}
+
+.fl-lane:first-child {
+  background: var(--fl-site-bg);
+}
+
+.fl-lane:first-child span,
+.fl-cross--up span {
+  color: var(--fl-site);
+}
+
+.fl-cross {
+  border: 1px dashed var(--fl-site);
+}
+
+.fl-cross--down {
+  border-color: var(--global-theme-color);
+}
+
+.fl-cross--down span {
+  color: var(--global-theme-color);
+}
+
+.fl-cross--up {
+  grid-column: 1;
+}
+
+.fl-cross--down {
+  grid-column: 2;
+}
+
+@media (max-width: 767.98px) {
+  .fl-map-grid,
+  .fl-step-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fl-links {
+    margin-top: 0.75rem;
+  }
+
+  /* Stacked layout: the flow runs down and up, so arrows replace the horizontal wires */
+  .fl-link {
+    margin-bottom: 0.6rem;
+    padding-left: 0;
+  }
+
+  .fl-link--up::before {
+    content: "\2193\00A0";
+  }
+
+  .fl-link--down::before {
+    content: "\2191\00A0";
+  }
+
+  .fl-wire,
+  .fl-btn {
+    display: none;
+  }
+
+  .fl-cross--up,
+  .fl-cross--down {
+    grid-column: 1;
+  }
+
+  .fl-run--tabs .fl-step {
+    min-height: 0;
+  }
 }
 
 .post-formula {
