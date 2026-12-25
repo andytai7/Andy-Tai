@@ -11,6 +11,8 @@ category: research
 
 Within FLIP-IT I develop the application, built on the [Flower](https://flower.ai/) framework, for federated training of chronic kidney disease risk models. The model estimates a patient's risk that chronic kidney disease will develop or progress.
 
+I am open to collaborations on testing federated learning algorithms in the live healthcare clinics of FLIP-IT. [Write to me](mailto:man.tai@uk-essen.de) if you have an algorithm you want to test.
+
 ## How it works
 
 Most medical AI is built by centralizing patient data. FLIP-IT does the opposite: instead of moving the data to the model, we move the model to the data. Patient records stay on a server inside each practice. What leaves the practice is model updates and summary statistics. The diagrams show how the application is built as of December 2026; for the status of the project, see the [project website](https://www.flipit-research.network/).

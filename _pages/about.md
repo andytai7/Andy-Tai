@@ -41,6 +41,11 @@ I am jointly supervised by Prof. Jens Kleesiek (IKIM) and Prof. Michael Kamp (Ka
     <span class="research-pillar-title">FLIP-IT</span>
     <p class="research-pillar-desc">Software that lets general practices train a shared model of kidney disease risk while each practice keeps its own patient records.</p>
   </a>
+  <a class="research-pillar-card" href="/Andy-Tai/projects/6_project/">
+    <span class="research-pillar-tag">Federated agents</span>
+    <span class="research-pillar-title">Federating Agent Processes</span>
+    <p class="research-pillar-desc">An ongoing project on how agent processes can be federated in the semantic space, including continual learning.</p>
+  </a>
   <a class="research-pillar-card" href="/Andy-Tai/projects/8_project/">
     <span class="research-pillar-tag">Clinical data tools</span>
     <span class="research-pillar-title">Ring of FHIR</span>
@@ -52,6 +57,8 @@ I am jointly supervised by Prof. Jens Kleesiek (IKIM) and Prof. Michael Kamp (Ka
     <p class="research-pillar-desc">A plan, with local prototypes, for making the data behind medical visual question answering reproducible.</p>
   </a>
 </div>
+
+I am open to collaborations on testing federated learning algorithms in the live healthcare clinics of [FLIP-IT](/Andy-Tai/projects/3_project/). [Write to me](mailto:man.tai@uk-essen.de) if you have an algorithm you want to test.
 
 Before Essen I was a Postdoctoral Teaching and Learning Fellow in UBC's Master of Data Science program, where I taught [ten courses](/Andy-Tai/teaching/) to more than 550 students and co-authored _[The Regression Cookbook](/Andy-Tai/projects/5_project/)_. My PhD in Neuroscience at UBC (2024) applied machine learning to addiction psychiatry. As Co-Investigator on [RAMP](/Andy-Tai/projects/1_project/), funded by Health Canada, I built overdose risk prediction models from a provincial cohort with 36,679 overdose cases. Outside the university I work as an analyst at NAI Innovations, and I have consulted on [HAVA](/Andy-Tai/projects/2_project/), a system for detecting illegal fishing and other maritime crime.
 
