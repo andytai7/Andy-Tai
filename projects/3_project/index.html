@@ -1,14 +1,66 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Federated Learning for Medical Data (FLIP-IT) | Andy Man Yeung Tai </title> <meta name="author" content="Andy Man Yeung Tai"> <meta name="description" content="Privacy-preserving machine learning across primary care practices, IKIM, University Hospital Essen"> <meta name="keywords" content="federated learning, privacy-preserving machine learning, medical AI, clinical decision support, overdose risk prediction, data science education"> <meta property="og:site_name" content="Andy Man Yeung Tai"> <meta property="og:type" content="website"> <meta property="og:title" content="Andy Man Yeung Tai | Federated Learning for Medical Data (FLIP-IT)"> <meta property="og:url" content="https://andytai7.github.io/Andy-Tai/projects/3_project/"> <meta property="og:description" content="Privacy-preserving machine learning across primary care practices, IKIM, University Hospital Essen"> <meta property="og:image" content="https://andytai7.github.io/Andy-Tai/assets/img/og_cover.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Federated Learning for Medical Data (FLIP-IT)"> <meta name="twitter:description" content="Privacy-preserving machine learning across primary care practices, IKIM, University Hospital Essen"> <meta name="twitter:image" content="https://andytai7.github.io/Andy-Tai/assets/img/og_cover.jpg"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Federated Learning for Medical Data (FLIP-IT) | Andy Man Yeung Tai </title> <meta name="author" content="Andy Man Yeung Tai"> <meta name="description" content="Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records"> <meta name="keywords" content="federated learning, privacy-preserving machine learning, LLM agents, medical AI, HL7 FHIR, medical visual question answering, clinical decision support, overdose risk prediction, data science education"> <meta property="og:site_name" content="Andy Man Yeung Tai"> <meta property="og:type" content="website"> <meta property="og:title" content="Andy Man Yeung Tai | Federated Learning for Medical Data (FLIP-IT)"> <meta property="og:url" content="https://andytai7.github.io/Andy-Tai/projects/3_project/"> <meta property="og:description" content="Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records"> <meta property="og:image" content="https://andytai7.github.io/Andy-Tai/assets/img/og_cover.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Federated Learning for Medical Data (FLIP-IT)"> <meta name="twitter:description" content="Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records"> <meta name="twitter:image" content="https://andytai7.github.io/Andy-Tai/assets/img/og_cover.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Andy Man Yeung Tai"
+        },
+        "url": "https://andytai7.github.io/Andy-Tai/projects/3_project/",
+        "@type": "WebSite",
+        "description": "Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records",
+        "headline": "Federated Learning for Medical Data (FLIP-IT)",
+        
+        "sameAs": [null,"https://scholar.google.com/citations?user=Cs0lX0sAAAAJ","https://github.com/andytai7","https://www.linkedin.com/in/andy-man-yeung-tai-783160122","https://orcid.org/0000-0001-5262-8615"],
+        
+        "name": "Andy Man Yeung Tai",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
-    --max-content-width: 930px;
+    --max-content-width: 960px;
   }
-</style> <link rel="stylesheet" href="/Andy-Tai/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/Andy-Tai/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/Andy-Tai/assets/img/favicon.png?v=2ffda189b353707485a5495467d0e754"> <link rel="apple-touch-icon" href="/Andy-Tai/assets/img/apple-touch-icon.png?v=a560bf3a95985bdbcb7460e828ab675e"> <link rel="stylesheet" href="/Andy-Tai/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://andytai7.github.io/Andy-Tai/projects/3_project/"> <script src="/Andy-Tai/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/Andy-Tai/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+</style> <link rel="stylesheet" href="/Andy-Tai/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap"> <link defer rel="stylesheet" href="/Andy-Tai/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/Andy-Tai/assets/img/favicon.png?v=10986d7021297161547bcdfc5212b4af"> <link rel="apple-touch-icon" href="/Andy-Tai/assets/img/apple-touch-icon.png?v=a560bf3a95985bdbcb7460e828ab675e"> <link rel="stylesheet" href="/Andy-Tai/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://andytai7.github.io/Andy-Tai/projects/3_project/"> <script src="/Andy-Tai/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/Andy-Tai/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/Andy-Tai/"> <span class="font-weight-bold">Andy</span> Man Yeung Tai </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/Andy-Tai/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Federated Learning for Medical Data (FLIP-IT)</h1> <p class="post-description">Privacy-preserving machine learning across primary care practices, IKIM, University Hospital Essen</p> </header> <article> <p>My current research at the <strong>Institute for Artificial Intelligence in Medicine (IKIM)</strong>, University Hospital Essen, is the <strong>FLIP-IT</strong> project: <strong>Federated Learning in Practice Networks</strong>. FLIP-IT builds an infrastructure for decentralized training of medical AI models directly in the outpatient practice network, general practices across North Rhine-Westphalia. The project is co-funded by the European Union and the state of North Rhine-Westphalia. Project site: <a href="https://www.flipit-research.network/" rel="external nofollow noopener" target="_blank">flipit-research.network</a>.</p> <h2 id="privacy-by-design">Privacy by design</h2> <p>Most medical AI is built by centralizing patient data. FLIP-IT does the opposite: instead of moving the data to the model, we move the model to the data. Patient records stay on local systems at each practice, and the data never leaves the building.</p> <p>The concrete guarantee is the <strong>FLIP-IT deployment standard: patient-level DP-SGD with SecAgg+</strong>. Every practice trains locally with differentially private stochastic gradient descent, and across rounds an <strong>RDP accountant</strong> tracks the composition of training against the privacy budget. Privacy is not tuned per clinic by hand: a rule-based server agent inventories the active SuperNodes and each practice’s dataset size N, enforces one fixed global privacy target (ε, δ) for everyone, and runs the privacy calculator in reverse to derive a per-clinic plan, that clinic’s own batch size and noise multiplier σ, which is dispatched to its SuperNode inside a Flower ConfigRecord. Large, mid-size, and small practices all receive the same ε guarantee regardless of size.</p> <p>On the way back, secure aggregation closes the last gap: the SuperLink’s SecAgg+ unmasking opens only the practice-weighted sum of updates, so the server never sees an individual clinic’s update.</p> <figure> <picture> <img src="/Andy-Tai/assets/img/Flipit-privacy.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="FLIP-IT privacy design" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> The FLIP-IT deployment standard: patient-level DP-SGD with SecAgg+. One global (ε, δ) target, a per-clinic noise and batch plan from the RDP accountant, and only the practice-weighted sum ever visible server-side. </div> <h2 id="the-end-to-end-process">The end-to-end process</h2> <p>Training runs in rounds, but the full pipeline runs from practice onboarding to the consultation, in six stages:</p> <ol> <li> <strong>Join (one time, with practice IT).</strong> The practice generates a private P-384 key pair; practice IT installs one Flower SuperNode pointed at the practice’s own FHIR server, and the cohort is validated locally with our <code class="language-plaintext highlighter-rouge">ckd-fhir-extract</code> tool, which prints full exclusion accounting. On the consortium side, the admin runs the SuperLink with TLS and key-based admission and registers each practice’s public key (<code class="language-plaintext highlighter-rouge">flwr supernode register</code>). Only registered practices can ever join a run, and any practice can be withdrawn.</li> <li> <strong>Data and census.</strong> Inside the practice, the Tomedo practice software exports nightly into the practice’s own PostgreSQL / FHIR server; <code class="language-plaintext highlighter-rouge">extract_features.sql</code> builds the canonical 16-column feature contract as a pseudonymised extract, with no names, no identifiers, and no patient ID column. In round zero, each practice reports only its patient count N; the server agent enforces the agreed global (ε, δ) target and inverts the privacy accountant into each clinic’s own (batch size, σ) plan.</li> <li> <strong>Federated rounds.</strong> Roughly ten rounds per cycle: each SuperNode receives the current global model, trains locally on its own cohort using DP-SGD under its own (batch, σ) plan, and returns a SecAgg+ masked update. The SuperLink unmasks only the weighted sum, applies FedAvg to produce the next global model, and every round logs global and worst-practice AUROC and sensitivity, so no small practice is hidden inside an average.</li> <li> <strong>Approval.</strong> A governance gate before anything ships: global and worst-practice metrics must clear the agreed floor, a membership-inference leakage audit is re-run on the final model, and clinical review (docport / IKIM / RUB) plus legal review (Jorzig &amp; Partner) decide on release.</li> <li> <strong>Deploy, with continuous oversight.</strong> The approved model is exported as a JSON artifact paired with the practice-local scaler and delivered onto the practice machine, so scoring runs fully on-site with no server connection needed at consultation time. Every run stays logged at the SuperLink (rounds, ε spend, dual-level metrics); a practice can pause or leave at any time, its key is unregistered, and no data was ever held centrally. Later rounds refresh the model as cohorts evolve.</li> <li> <strong>Consult.</strong> At the point of care the clinician opens the local form, enters routine features, and gets P(CKD stage ≥ 3) with the practice’s calibrated flag. High-risk patients are offered early diagnostics and guideline follow-up. The score informs the consultation; the doctor decides.</li> </ol> <p>What a practice actually sees: a one-time agreement to join plus an install sheet for IT; no change to daily work during training; and, afterwards, the CKD risk score simply showing up as routine decision support in the consultation.</p> <figure> <picture> <img src="/Andy-Tai/assets/img/Flipit-process.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="FLIP-IT federated training process" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> The FLIP-IT pipeline end to end: six stages from practice onboarding to the consultation. Green boxes run inside the practice trust boundary, blue boxes at the central consortium. </div> <h2 id="work-packages">Work packages</h2> <ul> <li> <strong>LEGAL:</strong> privacy-compliant contract frameworks and guidelines for federated learning in outpatient care</li> <li> <strong>DATA:</strong> data infrastructure and data quality across the participating practices</li> <li> <strong>NETWORK:</strong> the federated training platform itself</li> </ul> <h2 id="my-work">My work</h2> <p>Within FLIP-IT I build federated chronic kidney disease risk prediction across general practice clinics using the <a href="https://flower.ai/" rel="external nofollow noopener" target="_blank">Flower</a> framework, as part of the project’s broader aim: validated AI models for the early detection of complications in chronic diseases such as diabetes, COPD, and coronary heart disease. Supervised by Prof. Michael Kamp (Lamarr Institute / TU Dortmund University), with Prof. Jens Kleesiek (IKIM), Dr. Moon Kim (IKIM), and Dr. Nicolas Conze as project lead. Consortium partners: IKIM, <a href="https://www.docport.de/" rel="external nofollow noopener" target="_blank">docport</a>, <a href="https://flower.ai/" rel="external nofollow noopener" target="_blank">Flower Labs</a>, and the associations of statutory health insurance physicians of Westphalia-Lippe (<a href="https://www.kvwl.de/" rel="external nofollow noopener" target="_blank">KVWL</a>) and North Rhine (<a href="https://www.kvno.de/" rel="external nofollow noopener" target="_blank">KVNO</a>).</p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Andy Man Yeung Tai. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/Andy-Tai/"> Andy Man Yeung Tai </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/Andy-Tai/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/teaching/">Teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/Andy-Tai/repositories/">Repositories </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Federated Learning for Medical Data (FLIP-IT)</h1> <p class="post-description">Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records</p> </header> <article> <p><strong>FLIP-IT</strong> (Federated Learning in Practice Networks) builds an infrastructure for training medical AI models directly in the outpatient practice network, general practices across North Rhine-Westphalia. The project is funded through NEXT.IN.NRW and co-funded by the European Union and the state of North Rhine-Westphalia. Project site: <a href="https://www.flipit-research.network/" rel="external nofollow noopener" target="_blank">flipit-research.network</a>.</p> <p>Within FLIP-IT I develop the application, built on the <a href="https://flower.ai/" rel="external nofollow noopener" target="_blank">Flower</a> framework, for federated training of chronic kidney disease risk models. The model estimates a patient’s risk that chronic kidney disease will develop or progress.</p> <p>I am open to collaborations on testing federated learning algorithms in the live healthcare clinics of FLIP-IT. <a href="mailto:man.tai@uk-essen.de">Write to me</a> if you have an algorithm you want to test.</p> <h2 id="how-it-works">How it works</h2> <p>Most medical AI is built by centralizing patient data. FLIP-IT does the opposite: instead of moving the data to the model, we move the model to the data. Patient records stay on a server inside each practice. What leaves the practice is model updates and summary statistics. The diagrams show how the application is built as of December 2026; for the status of the project, see the <a href="https://www.flipit-research.network/" rel="external nofollow noopener" target="_blank">project website</a>.</p> <h3 id="where-things-run">Where things run</h3> <figure class="fl-map" id="fl-map"> <div class="fl-map-grid"> <div class="fl-site"> <p class="fl-zone">Inside each practice</p> <ol class="fl-chain"> <li class="fl-node"> <strong>Practice software</strong><span>The records of routine care</span> </li> <li class="fl-node"> <strong>Import pipeline</strong><span>Removes names and free text, and converts to FHIR</span> </li> <li class="fl-node"> <strong>FHIR server</strong><span>Pseudonymised data in a standard format</span> </li> <li class="fl-node fl-node--app"> <strong>FLIP-IT application</strong><span>Trains and tests on this practice's patients</span> </li> </ol> <p class="fl-return">Risk scores go back to this practice's own FHIR server</p> </div> <div class="fl-links"> <p class="fl-link fl-link--up"><span>Model updates and summary statistics</span><i class="fl-wire" aria-hidden="true"></i></p> <p class="fl-link fl-link--down"><span>Shared model</span><i class="fl-wire" aria-hidden="true"></i></p> </div> <div class="fl-server"> <p class="fl-zone">Outside the practices</p> <div class="fl-node fl-node--server"> <strong>Flower server</strong><span>Coordinates the run and combines the updates of all practices into one model</span> </div> <p class="fl-never">Never receives patient rows or risk scores</p> </div> </div> <figcaption class="caption">Every practice runs the same setup. The application reads only the FHIR server of its own practice.</figcaption> <button type="button" class="fl-btn" id="fl-motion" hidden="">Pause animation</button> </figure> <h3 id="one-training-run-step-by-step">One training run, step by step</h3> <div class="fl-run" id="fl-run"> <ol class="fl-steps"> <li class="fl-step" id="fl-step-1"> <h3 class="fl-step-title"> <span class="fl-step-num">1</span> Set up</h3> <div class="fl-step-body"> <p class="fl-lane"><span>In each practice</span>Waits for the run. No data is read yet.</p> <p class="fl-lane"><span>On the server</span>Checks the settings of the run and refuses an impossible one before any practice is contacted.</p> <p class="fl-cross fl-cross--down"><span>Goes to the practices</span>The settings, the same for every practice.</p> </div> </li> <li class="fl-step" id="fl-step-2"> <h3 class="fl-step-title"> <span class="fl-step-num">2</span> Check the data</h3> <div class="fl-step-body"> <p class="fl-lane"><span>In each practice</span>Builds its training data and checks which time periods the data cover, and whether there are enough patients and events.</p> <p class="fl-lane"><span>On the server</span>Notes who takes part, and stops the run if too few practices do.</p> <p class="fl-cross fl-cross--up"><span>Leaves the practice</span>Whether the practice takes part, the period covered, and patient counts, with small counts hidden.</p> </div> </li> <li class="fl-step" id="fl-step-3"> <h3 class="fl-step-title"> <span class="fl-step-num">3</span> Scale alike</h3> <div class="fl-step-body"> <p class="fl-lane"><span>In each practice</span>Adds up each input, for example age or the last kidney value.</p> <p class="fl-lane"><span>On the server</span>Works out one common scale, so that every practice measures its inputs the same way.</p> <p class="fl-cross fl-cross--up"><span>Leaves the practice</span>A count, a sum, and a sum of squares for each input.</p> <p class="fl-cross fl-cross--down"><span>Goes to the practices</span>The common scale.</p> </div> </li> <li class="fl-step" id="fl-step-4"> <h3 class="fl-step-title"> <span class="fl-step-num">4</span> Train in rounds</h3> <div class="fl-step-body"> <p class="fl-lane"><span>In each practice</span>Trains from the current shared model on its own patients, then tests the new shared model on patients held out from training.</p> <p class="fl-lane"><span>On the server</span>Averages the updates, weighted by the number of training rows. Repeats for a few rounds, three by default.</p> <p class="fl-cross fl-cross--up"><span>Leaves the practice</span>Model weights (or trees, for a tree model), the number of training rows, and test metrics.</p> <p class="fl-cross fl-cross--down"><span>Goes to the practices</span>The new shared model.</p> </div> </li> <li class="fl-step" id="fl-step-5"> <h3 class="fl-step-title"> <span class="fl-step-num">5</span> Final fit</h3> <div class="fl-step-body"> <p class="fl-lane"><span>In each practice</span>Calculates sums over its training rows that show how the model can still improve.</p> <p class="fl-lane"><span>On the server</span>Adds the sums up and takes Newton steps until the logistic regression reaches its optimum. Tree models and runs with differential privacy skip this step.</p> <p class="fl-cross fl-cross--up"><span>Leaves the practice</span>Sums over all training rows, never single rows.</p> <p class="fl-cross fl-cross--down"><span>Goes to the practices</span>The final model.</p> </div> </li> <li class="fl-step" id="fl-step-6"> <h3 class="fl-step-title"> <span class="fl-step-num">6</span> Keep and score</h3> <div class="fl-step-body"> <p class="fl-lane"><span>In each practice</span>Keeps the final model. In a separate run, the application can calculate risk scores and write them to the practice's own FHIR server, marked as the output of a research model.</p> <p class="fl-lane"><span>On the server</span>Records the average result and the result of the worst-performing practice, so that no small practice is hidden inside an average.</p> <p class="fl-cross fl-cross--up"><span>Leaves the practice</span>Test metrics and patient counts, never a risk score.</p> </div> </li> </ol> </div> <script>
+  (function () {
+    var map = document.getElementById("fl-map"), motion = document.getElementById("fl-motion"), run = document.getElementById("fl-run");
+    if (!map || !run) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      map.classList.add("fl-moving");
+      motion.hidden = false;
+      motion.addEventListener("click", function () {
+        var on = map.classList.toggle("fl-moving");
+        motion.textContent = on ? "Pause animation" : "Play animation";
+      });
+    }
+    var steps = Array.prototype.slice.call(run.querySelectorAll(".fl-step"));
+    var bar = document.createElement("div");
+    bar.className = "fl-tabs";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Steps of a training run");
+    function show(n) {
+      steps.forEach(function (s, i) { s.hidden = i !== n; });
+      Array.prototype.forEach.call(bar.children, function (b, i) {
+        b.setAttribute("aria-pressed", i === n ? "true" : "false");
+      });
+    }
+    steps.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fl-tab";
+      b.textContent = s.querySelector(".fl-step-title").textContent.trim();
+      b.addEventListener("click", function () { show(i); });
+      bar.appendChild(b);
+    });
+    run.insertBefore(bar, run.firstChild);
+    run.classList.add("fl-run--tabs");
+    show(0);
+  })();
+</script> <h2 id="privacy">Privacy</h2> <p>Keeping records in the practice is the first protection. The application supports two more, and both are options set for each run:</p> <ul> <li> <strong>Differential privacy:</strong> training clips each patient’s contribution and adds noise, which limits how much any one patient can influence the model (patient-level DP-SGD).</li> <li> <strong>Secure aggregation:</strong> the server sees only the sum of the practices’ updates and cannot read a single practice’s update (SecAgg+).</li> </ul> <p>A practice can keep its own privacy settings, which can only make a run stricter. Small patient counts are suppressed before anything leaves a practice.</p> <h2 id="models">Models</h2> <p>The application trains logistic regression, random forests, and gradient-boosted trees, and compares them on the same held-out patients. The two privacy options work with logistic regression and with a version of the tree models in which the practices send only sums for each leaf. The standard tree models do not support them.</p> <h2 id="the-project">The project</h2> <p>FLIP-IT is organized into four work packages, with legal and governance work running across all of them:</p> <ol> <li>Data harmonisation and infrastructure, led by docport</li> <li>The risk model for chronic kidney disease, led by IKIM</li> <li>Staff training and a twelve-month pilot in 25 to 30 practices</li> <li>Evaluation and publication</li> </ol> <p>At the start of the project, 12 practices with more than 40 physicians were connected to FLIP-IT. The pilot is planned to begin in mid-2027 (<a href="https://www.flipit-research.network/blog/kick-off-rueckblick" rel="external nofollow noopener" target="_blank">project website</a>, November 2026). Release into practice use depends on clinical, legal, and ethical review. The broader aim is early detection of complications in chronic diseases such as diabetes, COPD, and coronary heart disease.</p> <p>I work on FLIP-IT with Prof. Jens Kleesiek and Dr. Moon Kim (IKIM) and Prof. Michael Kamp (Kamp Lab, Lamarr Institute / TU Dortmund University). Dr. Nicolas Conze is project lead. Consortium partners are IKIM, <a href="https://www.docport.de/" rel="external nofollow noopener" target="_blank">docport</a>, <a href="https://flower.ai/" rel="external nofollow noopener" target="_blank">Flower Labs</a>, and the associations of statutory health insurance physicians of Westphalia-Lippe (<a href="https://www.kvwl.de/" rel="external nofollow noopener" target="_blank">KVWL</a>) and North Rhine (<a href="https://www.kvno.de/" rel="external nofollow noopener" target="_blank">KVNO</a>).</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Andy Man Yeung Tai. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 25, 2026. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
-</script> <script src="/Andy-Tai/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/Andy-Tai/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/Andy-Tai/assets/al_math/js/mathjax-setup.js"></script> <script src="/Andy-Tai/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/Andy-Tai/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/Andy-Tai/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/Andy-Tai/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/Andy-Tai/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/Andy-Tai/assets/al_img_tools/js/zoom.js"></script> <script defer src="/Andy-Tai/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+</script> <script src="/Andy-Tai/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/Andy-Tai/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script src="/Andy-Tai/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/Andy-Tai/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/Andy-Tai/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/Andy-Tai/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/Andy-Tai/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/Andy-Tai/assets/al_img_tools/js/zoom.js"></script> <script defer src="/Andy-Tai/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
     addBackToTop();
   </script> <script type="module" src="/Andy-Tai/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/Andy-Tai/assets/al_search/js/search-setup.js"></script> <script>
 // get the ninja-keys element
@@ -17,52 +69,52 @@ const ninja = document.querySelector('ninja-keys');
 // add the home and posts menu items
 ninja.data = [{
     id: "nav-about",
-    title: "about",
+    title: "About",
     section: "Navigation",
     handler: () => {
       window.location.href = "/Andy-Tai/";
     },
-  },{id: "nav-blog",
-          title: "blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/Andy-Tai/blog/";
-          },
-        },{id: "nav-publications",
-          title: "publications",
-          description: "Peer-reviewed publications and preprints in reverse chronological order.",
+  },{id: "nav-publications",
+          title: "Publications",
+          description: "Journal articles, workshop papers, preprints, and my dissertation, newest first.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Andy-Tai/publications/";
           },
         },{id: "nav-projects",
-          title: "projects",
-          description: "Research and consulting projects in machine learning for medicine, federated learning, and data science education.",
+          title: "Projects",
+          description: "Research and consulting projects in federated learning for medicine, LLM agents, clinical data tools, and data science education.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Andy-Tai/projects/";
           },
         },{id: "nav-teaching",
-          title: "teaching",
-          description: "Courses taught at UBC, primary instructor across Master of Data Science, statistics, and science programs (2024-2026), reaching 550+ graduate and undergraduate students.",
+          title: "Teaching",
+          description: "Courses taught at the University of British Columbia, and course materials co-developed at TU Dortmund University.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Andy-Tai/teaching/";
           },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Curriculum vitae of Andy Tai, Postdoctoral Researcher at IKIM, University Hospital Essen. The full CV is available as a PDF, and a one-page resume is linked from the About page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/Andy-Tai/cv/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Notes on federated learning, clinical AI, evaluation metrics, and research practice.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/Andy-Tai/blog/";
+          },
         },{id: "nav-repositories",
-          title: "repositories",
+          title: "Repositories",
           description: "GitHub profile and selected open-source repositories, including the GGenemy R package, overdose risk prediction models, and federated learning demos.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Andy-Tai/repositories/";
-          },
-        },{id: "nav-cv",
-          title: "CV",
-          description: "Curriculum vitae of Andy Tai, Postdoctoral Researcher at the Institute for Artificial Intelligence in Medicine (IKIM), University Hospital Essen.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/Andy-Tai/cv/";
           },
         },{id: "post-measuring-severity-what-error-rates-hide",
         
@@ -90,7 +142,7 @@ ninja.data = [{
         
           title: "Federated Learning for Primary Care: Training Models Without Moving Data",
         
-        description: "Most medical AI is built in hospitals. FLIP-IT deliberately targets primary care: we train models inside general practices, where routine data actually lives.",
+        description: "Most medical AI is built in hospitals. FLIP-IT deliberately targets primary care: it builds the infrastructure to train models inside general practices, where routine data actually lives.",
         section: "Posts",
         handler: () => {
           
@@ -103,14 +155,20 @@ ninja.data = [{
           section: "News",},{id: "news-i-joined-ubc-s-master-of-data-science-program-as-a-postdoctoral-teaching-and-learning-fellow-teaching-graduate-and-undergraduate-data-science-courses",
           title: 'I joined UBC’s Master of Data Science program as a Postdoctoral Teaching and...',
           description: "",
-          section: "News",},{id: "news-our-paper-utilizing-machine-learning-for-early-intervention-and-risk-management-in-the-opioid-overdose-crisis-was-published-in-wires-computational-statistics-separately-the-hava-maritime-criminal-detection-project-with-clause-technology-and-ncis-is-underway",
+          section: "News",},{id: "news-our-paper-utilizing-machine-learning-for-early-intervention-and-risk-management-in-the-opioid-overdose-crisis-was-published-in-wires-computational-statistics",
           title: 'Our paper Utilizing Machine Learning for Early Intervention and Risk Management in the...',
+          description: "",
+          section: "News",},{id: "news-i-started-consulting-for-clause-technology-on-hava-a-system-for-detecting-illegal-fishing-and-other-maritime-crime-with-nautical-crime-investigation-services",
+          title: 'I started consulting for Clause Technology on HAVA, a system for detecting illegal...',
           description: "",
           section: "News",},{id: "news-our-overdose-risk-classifier-preprint-a-machine-learning-approach-a-classification-model-for-overdose-is-now-on-research-square-the-revised-manuscript-is-under-review-at-bmc-public-health",
           title: 'Our overdose-risk classifier preprint, A machine learning approach: A classification model for overdose,...',
           description: "",
-          section: "News",},{id: "news-two-new-publications-semi-supervised-vessel-trajectory-analysis-for-unregulated-fishing-activity-detection-in-engineering-applications-of-artificial-intelligence-where-i-am-the-corresponding-author-and-rethinking-ai-in-youth-mental-health-in-the-international-journal-of-mental-health-systems",
-          title: 'Two new publications: Semi-supervised vessel trajectory analysis for unregulated fishing activity detection in...',
+          section: "News",},{id: "news-our-paper-semi-supervised-vessel-trajectory-analysis-for-unregulated-fishing-activity-detection-was-published-in-engineering-applications-of-artificial-intelligence-i-am-the-corresponding-author",
+          title: 'Our paper Semi-supervised vessel trajectory analysis for unregulated fishing activity detection was published...',
+          description: "",
+          section: "News",},{id: "news-our-paper-rethinking-ai-in-youth-mental-health-promise-perils-and-ethical-integration-was-published-in-the-international-journal-of-mental-health-systems",
+          title: 'Our paper Rethinking AI in youth mental health: promise, perils, and ethical integration...',
           description: "",
           section: "News",},{id: "news-i-started-as-a-postdoctoral-researcher-at-the-institute-for-artificial-intelligence-in-medicine-ikim-university-hospital-essen-working-on-the-flip-it-project-federated-learning-for-medical-data",
           title: 'I started as a Postdoctoral Researcher at the Institute for Artificial Intelligence in...',
@@ -121,6 +179,12 @@ ninja.data = [{
           section: "News",},{id: "news-our-grand-challenges-submission-measuring-severity-with-nico-kallenberg-jens-kleesiek-and-michael-kamp-was-accepted-to-axiom-2026-foundations-of-efficient-deep-learning-the-neurips-2026-workshop-on-predictive-principles-for-efficient-ai-the-paper-argues-that-expert-labeled-severity-of-wrong-answers-is-a-missing-evaluation-primitive-most-urgent-when-selecting-efficient-models-for-clinical-prediction-paper-on-openreview",
           title: 'Our Grand Challenges submission, Measuring Severity (with Nico Kallenberg, Jens Kleesiek, and Michael...',
           description: "",
+          section: "News",},{id: "news-this-winter-i-am-co-developing-course-materials-for-data-science-and-python-at-tu-dortmund-university-with-frederic-jonske-i-am-also-writing-an-invited-chapter-on-artificial-intelligence-in-mental-health-for-the-cambridge-handbook-of-psychology-and-artificial-intelligence-cambridge-university-press",
+          title: 'This winter I am co-developing course materials for Data Science and Python at...',
+          description: "",
+          section: "News",},{id: "news-i-presented-measuring-severity-written-with-nico-kallenberg-jens-kleesiek-and-michael-kamp-at-the-axiom-workshop-at-neurips-2026-in-paris-the-one-page-paper-is-on-openreview-and-i-wrote-a-short-post-about-the-argument",
+          title: 'I presented Measuring Severity, written with Nico Kallenberg, Jens Kleesiek, and Michael Kamp,...',
+          description: "",
           section: "News",},{id: "projects-machine-learning-for-overdose-risk-prediction-ramp",
           title: 'Machine Learning for Overdose Risk Prediction (RAMP)',
           description: "Overdose risk prediction models for clinical decision support, funded by Health Canada (RAMP project)",
@@ -128,12 +192,12 @@ ninja.data = [{
               window.location.href = "/Andy-Tai/projects/1_project/";
             },},{id: "projects-hava-maritime-criminal-detection",
           title: 'HAVA: Maritime Criminal Detection',
-          description: "NLP pipeline for detecting illegal fishing and maritime criminal behaviour, built with Clause Technology and NCIS",
+          description: "Agentic system for detecting illegal fishing and maritime criminal behaviour, built with Clause Technology and Nautical Crime Investigation Services",
           section: "Projects",handler: () => {
               window.location.href = "/Andy-Tai/projects/2_project/";
             },},{id: "projects-federated-learning-for-medical-data-flip-it",
           title: 'Federated Learning for Medical Data (FLIP-IT)',
-          description: "Privacy-preserving machine learning across primary care practices, IKIM, University Hospital Essen",
+          description: "Software that lets general practices train a shared kidney disease risk model while each practice keeps its own patient records",
           section: "Projects",handler: () => {
               window.location.href = "/Andy-Tai/projects/3_project/";
             },},{id: "projects-ggenemy",
@@ -141,23 +205,38 @@ ninja.data = [{
           description: "R package for automated auditing of ggplot2 visualizations",
           section: "Projects",handler: () => {
               window.location.href = "/Andy-Tai/projects/4_project/";
-            },},{id: "projects-the-regression-cookbook-stats-flavours",
-          title: 'The Regression Cookbook (Stats Flavours)',
-          description: "Open-access textbook that teaches regression in both the machine learning and statistics idioms, with Python and R code side by side. Funded by the UBC OER Fund.",
+            },},{id: "projects-the-regression-cookbook-machine-learning-and-stats-flavours",
+          title: 'The Regression Cookbook: Machine Learning and Stats Flavours',
+          description: "Open-access textbook, in development, that teaches regression in both the machine learning and statistics idioms, with Python and R code side by side. Funded by the UBC OER Fund.",
           section: "Projects",handler: () => {
               window.location.href = "/Andy-Tai/projects/5_project/";
-            },},{id: "teachings-dsci-100-statistics-and-data-science",
-          title: 'DSCI 100: Statistics and Data Science',
+            },},{id: "projects-federating-agent-processes-in-the-semantic-space",
+          title: 'Federating Agent Processes in the Semantic Space',
+          description: "Ongoing project with Prof. Michael Kamp (Kamp Lab, Lamarr Institute / TU Dortmund University)",
+          section: "Projects",handler: () => {
+              window.location.href = "/Andy-Tai/projects/6_project/";
+            },},{id: "projects-medical-vqa-data-pipelines",
+          title: 'Medical VQA Data Pipelines',
+          description: "Planning reproducible, containerized pipelines for medical visual question answering data at IKIM",
+          section: "Projects",handler: () => {
+              window.location.href = "/Andy-Tai/projects/7_project/";
+            },},{id: "projects-ring-of-fhir",
+          title: 'Ring of FHIR',
+          description: "A prototype that lets an AI agent answer questions about groups of patients in clinical data and returns totals instead of patient records",
+          section: "Projects",handler: () => {
+              window.location.href = "/Andy-Tai/projects/8_project/";
+            },},{id: "teachings-dsci-100-introduction-to-data-science",
+          title: 'DSCI 100: Introduction to Data Science',
           description: "Introduction to data science and statistical reasoning, reproducible workflows, exploratory data analysis, and introductory machine learning.",
           section: "Teachings",handler: () => {
               window.location.href = "/Andy-Tai/teachings/dsci-100/";
-            },},{id: "teachings-dsci-513-databases-and-sql-for-data-science",
-          title: 'DSCI 513: Databases and SQL for Data Science',
+            },},{id: "teachings-dsci-513-databases-and-data-retrieval",
+          title: 'DSCI 513: Databases and Data Retrieval',
           description: "Relational databases, SQL querying, data modeling, and retrieval pipelines for data science practice.",
           section: "Teachings",handler: () => {
               window.location.href = "/Andy-Tai/teachings/dsci-513/";
-            },},{id: "teachings-dsci-521-data-science-tooling",
-          title: 'DSCI 521: Data Science, Tooling',
+            },},{id: "teachings-dsci-521-computing-platforms-for-data-science",
+          title: 'DSCI 521: Computing Platforms for Data Science',
           description: "Computing platforms and workflows for data science, shells, version control, reproducible environments, and collaborative development.",
           section: "Teachings",handler: () => {
               window.location.href = "/Andy-Tai/teachings/dsci-521/";
@@ -191,6 +270,11 @@ ninja.data = [{
           description: "Probability theory for statistics students, random variables, distributions, expectation, limit theorems.",
           section: "Teachings",handler: () => {
               window.location.href = "/Andy-Tai/teachings/stat-302/";
+            },},{id: "teachings-data-science-and-python-datenpraktikum",
+          title: 'Data Science and Python (Datenpraktikum)',
+          description: "Course materials, co-developed with Frederic Jonske. The course covers Python, data structures, machine learning, and deep learning with PyTorch for students of the BSc in Computer Science and the MSc in Medical Physics.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/Andy-Tai/teachings/tu-dortmund-python-ml/";
             },},{
         id: 'social-cv',
         title: 'CV',
@@ -232,13 +316,6 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("https://orcid.org/0000-0001-5262-8615", "_blank");
-        },
-      },{
-        id: 'social-rss',
-        title: 'RSS Feed',
-        section: 'Socials',
-        handler: () => {
-          window.open("/Andy-Tai/feed.xml", "_blank");
         },
       },{
       id: 'light-theme',
